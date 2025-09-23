@@ -67,7 +67,7 @@ https://docs.google.com/presentation/d/1Z-p-6bjc6105J7GMmaipXpRtha6z2jcy96ja_KM0
 ⚠️Blockers:
 
 
-# 회의 내용 요약
+## 회의 내용 요약
 
 앞으로 프로젝트 방향에 대한 논의
 
@@ -192,3 +192,90 @@ gitGraph
 <!-- notionvc: 0e7bb79b-212b-432a-8b7b-bc8421123e90 --><!--EndFragment-->
 </body>
 </html>
+
+
+# 2025-09-23(21:00 - 21:30)
+
+## 🧑‍💻김소원(PM)
+
+✅Today:
+
+백엔드 가상환경 설정, 장고 프로젝트 생성, PR
+
+🛠️Tomorrow:
+
+도커 설정, 코드 래빗 설정
+
+내일 회의 대비 각자 구현할 기능 우선사항 정리하기
+
+⚠️Blockers:
+
+## 🧑‍💻맹준호
+
+✅Today:
+
+안드로이드 자료 조사
+
+🛠️Tomorrow:
+
+안드로이드 스터디
+
+내일 회의 대비 각자 구현할 기능 우선사항 정리하기
+
+⚠️Blockers: 수업이 많아 시간이 부족
+
+## 🧑‍💻박재완
+
+✅Today:
+
+안드로이드 자료 조사
+
+🛠️Tomorrow:
+
+안드로이드 스터디
+
+내일 회의 대비 각자 구현할 기능 우선사항 정리하기
+
+⚠️Blockers: UI 구현 방식(XML vs Jetpack Compose) 고민
+
+## 🧑‍💻우수연
+
+✅Today:
+
+장고 스터디 자료 조사 및 선정
+
+🛠️Tomorrow:
+
+장고 스터디
+
+내일 회의 대비 각자 구현할 기능 우선사항 정리하기
+
+⚠️Blockers:
+
+## 🧑‍💻이상우
+
+✅Today:
+
+UI 디자인 초안 작성
+
+Figma : https://www.figma.com/design/5yfdCJzzoLOEnCwpYO2jnn/Xend?node-id=0-1&p=f
+
+🛠️Tomorrow:
+
+앱 플로우 및 UI 디자인 구상
+
+내일 회의 대비 각자 구현할 기능 우선사항 정리하기
+
+⚠️Blockers:
+
+## 회의 내용 요약
+
+수연) 프로젝트 요구사항 및 구현할 기능을 가능한 빨리 구체화해야 한다.
+
+모두) 동의
+
+## 다음 일정
+
+내일 오후 8시 30분에 회의를 통해 Requirements & Specifications 정리
+
+회의 전까지 구현할 기능 우선순위 정리 해오기
