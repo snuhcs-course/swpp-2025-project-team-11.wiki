@@ -390,3 +390,121 @@ UI 디자인 보완
     2. 의견) 있으면 좋을 것 같지만 필수적인 기능은 아닐 것 같다.
     3. 결론) 에이전트는 보류
 
+# 2025-09-25(18:40 - 19:00)
+
+## 🧑‍💻김소원(PM)
+
+✅Today:
+
+도커 PR
+
+서버 구조 설계 구상
+
+```mermaid
+---
+config:
+  layout: elk
+---
+flowchart LR
+ subgraph APP["Android App (MVVM)"]
+        UI["Compose Screen"]
+        AVM["ViewModel"]
+        AREPO["Repository (Retrofit)"]
+  end
+ subgraph API["Django REST API"]
+        AUTH["OAuth2 Login (Google)"]
+        MAIL["Mail API (Draft/Reply/Snippets)"]
+        FILE["Attachment API (Proxy Download)"]
+        EVT["Webhook Endpoint (Gmail Push)"]
+  end
+ subgraph DATA["Datastores"]
+        PG["PostgreSQL (SoT)"]
+        RED["Redis (Celery Broker, Cache)"]
+        TMPFS["Ephemeral Storage (Temp Files)"]
+  end
+ subgraph CORE["AI Core (LangGraph)"]
+        ORCH["Agent Orchestrator"]
+        PGEN["Prompt Builder"]
+        RRT["Retriever"]
+        GEN["LLM Generate / Stream"]
+        EDIT["LLM Edit/Rewrite"]
+  end
+ subgraph RET["Retrieval Layer"]
+        VDB["Vector Store (pgvector → Milvus)"]
+  end
+ subgraph EXT["External APIs"]
+        GAPI["Gmail/People API"]
+  end
+ subgraph BG["Background Workers"]
+        CEL["Celery Worker"]
+        TASKS["Jobs: Embedding, Parsing, Sync"]
+  end
+    APP -- Retrofit --> API
+    API -- ORM --> PG
+    API -- Enqueue --> RED
+    API --> CORE
+    CORE --> RRT
+    RRT <--> VDB
+    CEL --- TASKS
+    CEL --> PG & RED & TMPFS & VDB & GAPI
+    EXT -. Push .-> EVT
+    EVT -- Validate & Enqueue --> RED
+
+```
+
+기능 정리
+
+🛠️Tomorrow:
+
+서버 구조 설계, 앱 구조 설계 등 각종 문서 정리
+
+⚠️Blockers:
+
+## 🧑‍💻맹준호
+
+✅Today:
+
+안드로이드 스터디, 프론트 플로우
+
+🛠️Tomorrow:
+
+안드로이드 스터디(Jetpack Compose), 로그인 구현 + 가능하면 메일 조회까지?
+
+⚠️Blockers: 
+
+## 🧑‍💻박재완
+
+✅Today:
+
+안드로이드 스터디
+
+🛠️Tomorrow:
+
+안드로이드 스터디, 구글 로그인 프론트엔드 파트 연구, 안드로이드 프로젝트 생성
+
+⚠️Blockers: 
+
+## 🧑‍💻우수연
+
+✅Today:
+
+장고 스터디, 도커 컨테이너 빌드 확인
+
+🛠️Tomorrow:
+
+장고 스터디, 서버 구조도 및 UI 초안 확인, 구글 로그인 구현 방법 스터디
+
+⚠️Blockers:
+
+## 🧑‍💻이상우
+
+✅Today:
+
+앱 플로우 초안 완성
+
+🛠️Tomorrow:
+
+안드로이드 & 장고 스터디, 구글 로그인 API 
+
+⚠️Blockers:
+
