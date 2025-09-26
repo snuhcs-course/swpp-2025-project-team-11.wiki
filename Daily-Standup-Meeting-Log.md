@@ -508,3 +508,83 @@ flowchart LR
 
 ⚠️Blockers:
 
+
+
+# 2025-09-26(22:00 - 23:15)
+
+## 🧑‍💻김소원(PM)
+
+✅Today:
+
+**Requirements & Specifications** 문서 작성 (User story, user acceptance criteria, Competitive Landscape 등)
+
+서버 구조 구상
+
+🛠️Tomorrow:
+
+문서 작성
+
+구조 설계
+
+⚠️Blockers:
+
+## 🧑‍💻맹준호
+
+✅Today:
+
+구글 로그인 구현 중
+
+🛠️Tomorrow:
+
+안드로이드 스터디, 구글 로그인 구현
+
+⚠️Blockers: 구글 로그인 구현 중 이슈, 월요일에 전공 쪽지 시험이 있음.
+
+## 🧑‍💻박재완
+
+✅Today: 안드로이드 프로젝트 생성 PR, UI 디자인 검토
+
+🛠️Tomorrow:
+
+앱 플로우, 안드로이드 구조 설계(다이어그램), 지메일 메일 전송 API 연동
+
+⚠️Blockers: 
+
+## 🧑‍💻우수연
+
+✅Today: UI 디자인 검토, 장고 스터디, 서버 구조 구상
+
+🛠️Tomorrow:
+
+장고 스터디, 서버 구조 설계, 랭체인 스터디
+
+ER 다이어그램 초안
+
+⚠️Blockers:
+
+## 🧑‍💻이상우
+
+✅Today: 장고 스터디, 구글 로그인 구현 방법 조사
+
+🛠️Tomorrow:
+
+문서 작성 보조, UI 디자인 수정(키보드 있는 버전 추가), 피그마→안드로이드 변환 툴 조사
+
+⚠️Blockers:
+
+## 회의 내용 요약
+
+1. 연락처(그룹) 관련 데이터 저장 방식 (서버 DB or 앱 로컬 DB)
+    
+    로컬 DB에만 저장하면 여러 기기 간 동기화, 서버 내에서 처리 중 발생할 수 있는 문제가 여럿 존재
+    
+    서버 DB에만 저장하면 사용자 입장에서 인터넷 연결이 안되어 있으면 연락처 조회, 수정이 안됨.
+    
+    →서버 DB에 Source of Truth 로 저장하고 로컬 DB에 캐시처럼 저장, 인터넷 연결 시 동기화하는 방향으로 구현 (오프라인 상태에서도 연락처 관리할 수 있게)
+    
+2. 앱 UI/UX에 대한 토의
+
+https://www.figma.com/design/5yfdCJzzoLOEnCwpYO2jnn/Xend?node-id=0-1&t=Tb9g19cZCyGPqCi2-1
+
+사용자 경험 면에서 어떤 디자인이 좋을지에 대한 논의
+
