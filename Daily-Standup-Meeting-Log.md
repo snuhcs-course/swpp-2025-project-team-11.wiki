@@ -588,3 +588,68 @@ https://www.figma.com/design/5yfdCJzzoLOEnCwpYO2jnn/Xend?node-id=0-1&t=Tb9g19cZC
 
 사용자 경험 면에서 어떤 디자인이 좋을지에 대한 논의
 
+
+# 2025-09-27(22:00 - 22:10)
+
+## 🧑‍💻김소원(PM)
+
+✅Today:
+
+문서 작성
+
+깃헙 액션 코드 린터 설정 및 pre-commit 설정
+
+🛠️Tomorrow:
+
+구조 설계 및 문서 작성
+
+⚠️Blockers:
+
+## 🧑‍💻맹준호
+
+✅Today:
+
+안드로이드 스터디
+
+🛠️Tomorrow:
+
+다이어그램 보완
+
+⚠️Blockers: 구글 로그인 구현 중 이슈 발생
+
+## 🧑‍💻박재완
+
+✅Today: 
+
+안드로이드 라이브러리 조사/결정, 앱 플로우 다이어그램 보완
+
+🛠️Tomorrow:
+
+안드로이드 추가 스터디 및 구현(메일 전송 API 관련)
+
+⚠️Blockers: 
+
+## 🧑‍💻우수연
+
+✅Today: 
+
+장고 스터디 마무리
+
+🛠️Tomorrow:
+
+DB 스키마 구상
+
+⚠️Blockers:
+
+## 🧑‍💻이상우
+
+✅Today: 
+
+UI 디자인 수정
+
+🛠️Tomorrow:
+
+UI 디자인 수정, 피그마→안드로이드 변환 툴 조사
+
+⚠️Blockers:
+
