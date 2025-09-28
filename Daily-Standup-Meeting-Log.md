@@ -653,3 +653,97 @@ UI 디자인 수정, 피그마→안드로이드 변환 툴 조사
 
 ⚠️Blockers:
 
+
+# 2025-09-28(22:00 - 22:10)
+
+## 🧑‍💻김소원(PM)
+
+✅Today:
+
+Requirements & Specifications(Use Case, Non-functional Requirements 등) 작성
+
+Design Documents 초안 작성
+
+🛠️Tomorrow:
+
+Design Documents 작성, API 명세 작성, DB 모델 스키마 작성
+
+⚠️Blockers:
+
+## 🧑‍💻맹준호
+
+✅Today:
+
+안드로이드 다이어그램 수정
+
+🛠️Tomorrow:
+
+로그인 후 기본 정보 불러오기
+
+⚠️Blockers:
+
+## 🧑‍💻박재완
+
+✅Today: 
+
+안드로이드 추가 스터디
+
+🛠️Tomorrow:
+
+메일함/메일 작성 UI 구현
+
+⚠️Blockers: 
+
+## 🧑‍💻우수연
+
+✅Today: 
+
+장고 스터디
+
+🛠️Tomorrow:
+
+구글 로그인 기능 구현 시작
+
+⚠️Blockers:
+
+## 🧑‍💻이상우
+
+✅Today: 
+
+피그마 to 코드 변환 툴 조사
+
+🛠️Tomorrow:
+
+UI 보완
+
+⚠️Blockers:
+
+## 회의 내용 요약
+
+iteration 중간 점검 및 이번 주에 해야 할 일 정리 (파트별)
+
+이번주 태스크 정리
+
+### 디자인
+
+- 앱 로고 제작 (primary color 반영)
+- 피그마 UI 피드백 반영 (댓글 참고)
+- 데모에 필요한 화면 우선 완성:
+    - 로그인
+    - 메일함(조회)
+    - 메일 작성
+
+### 프론트엔드
+
+- 피그마 기반 로그인, 메일함, 메일 작성(초안) UI 구현
+- 서버 API 완성 전까지 더미 데이터로 버튼/화면 동작 확인
+- 서버 API 완성 후 연동 준비
+- 메일 조회 무한 스크롤 관련 자료 조사
+- (참고) API 명세는 PM이 이번 주 안으로 작성 예정
+
+### 백엔드
+
+- Django 모델(DB) 설계 및 구현
+- 로그인, 메일 조회, 메일 작성 API 구현
+- 랭체인 기반 LLM 체인으로 메일 작성 기능 구현
+- 서버 EC2 배포 진행
