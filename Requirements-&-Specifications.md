@@ -1,10 +1,13 @@
 # Project: Xend
 
+<img width="244" height="111" alt="xend" src="https://github.com/user-attachments/assets/01e7ec21-e9cf-4d8d-a9a8-89db2ea63f67" />
+
+
 # 1. Document Revision History
 
 | Version | Date | Changes |
 | --- | --- | --- |
-| 0.1 | 2025-09-26 | Initial draft created |
+| 1.0 | 2025-10-04 | Initial draft |
 
 # 2. Project Abstract
 
@@ -12,11 +15,13 @@
 
 # 3. Customer
 
-- **General Audience**: Anyone who writes emails regularly and needs to ensure proper tone and formatting.
-- **Specific Customers**:
-    - Students writing to professors for academic requests.
-    - Office workers replying to clients with professional tone.
-    - Individuals maintaining polite communication in formal or semi-formal contexts.
+Xend supports users who write emails and need appropriate tone, clarity, and formatting.
+
+Specifically, our primary user groups are:
+
+- Students emailing professors for academic requests (extensions, recommendations, clarifications).
+- Professionals replying to clients with a polished, on-brand tone.
+- Individuals who need courteous communication in formal or semi-formal settings.
 
 # 4. Competitive Landscape
 
@@ -27,6 +32,10 @@
 | Attachment-aware drafting | X | O | O | O |
 | Real-time word/sentence suggestion | O (Supported in English and a few other languages, not Korean) | X | X | O (supports Korean) |
 | Conversation & approved-message retrieval | △ (limited to thread context) | O (via Microsoft Graph data grounding) | X | O |
+
+Compared to other email-assist tools, Xend is designed to support relationship-aware drafting so users can produce polite, context-aligned emails with less manual editing. 
+
+In the competitive landscape, tools such as Gmail Smart Compose, Outlook Copilot, and Ellie primarily focus on generic fluency or thread-level context; by contrast, Xend models recipient context more explicitly through contacts, groups, and configurable rules/templates, so tone and formality can be adjusted for professors, clients, or managers. The system also includes attachment-aware drafting, in which referenced files inform the draft to help reduce omissions. A retrieval step (conversation history and an approved-message library, when available) is used to encourage consistent phrasing across similar situations. In addition, Xend provides real-time word and sentence suggestions in the user’s language, and we plan recipient-aware translation so messages can be rendered in the recipient’s preferred language while maintaining appropriate tone. Overall, the goal is to streamline email composition and improve consistency without relying solely on ad-hoc edits.
 
 # 5. Functional Requirements
 
@@ -157,14 +166,26 @@ As a **user managing groups**, I want to set both group-level rules and individu
 
 # 6. Non-functional Requirements
 
-| Requirement | Domain | Description |
+| **Non-functional** Requirement | Domain | Description |
 | --- | --- | --- |
-| Draft Generation Latency | AI Generation | After clicking “Generate,” the system must return a draft within an average of 4 seconds (P95 ≤ 7 seconds). The first sentence should appear within 1–2 seconds through streaming. |
-| Realtime Suggestion Latency | AI Autocomplete | Real-time text suggestions must appear within 0.7 seconds after the user stops typing. This should be achieved using a debounce mechanism (200–300ms) and a short token limit (≤32). |
-| Security & PII Masking | Data Protection | All communication must use HTTPS. Authentication must rely solely on Google OAuth login, without storing or managing user passwords. Before and after LLM calls, personally identifiable information (PII) such as emails, phone numbers, or national IDs must be masked using regular expressions, following the format `REDACTED_[TYPE]`. |
+| Draft Generation Latency | AI Generation | After clicking “Generate,” the system must return a draft within an average of 6 seconds (P95 ≤ 9 seconds). The first sentence should appear within 1–2 seconds through streaming. |
+| Realtime Suggestion Latency | AI Autocomplete | Real-time text suggestions must appear within 0.7 seconds after the user stops typing. |
+| Security & PII Masking | Data Protection | All communication must use HTTPS. Authentication must rely solely on Google OAuth login, without storing or managing user passwords. Before and after LLM calls, personally identifiable information (PII) such as emails, phone numbers, or national IDs must be masked using regular expressions. |
 | Reliability | Service Quality | In cases of network delay or model failure, the system must provide loading indicators and clear error messages so that users are aware of the current state. |
 | Maintainability | Development & Operations | Prompt rules, templates, and group settings must be configurable via database without code changes. The architecture should allow easy replacement or upgrade of AI models, and the codebase should follow modular patterns to simplify future feature development. |
 
 # 7. User Interface Requirements
 
-## **Wireframes**
+## 7.1 Workflow
+
+## 7.2 Views
+### 7.2.1 Login
+<img width="360" height="800" alt="Xend Login Screen" src="https://github.com/user-attachments/assets/b9eaa539-f718-420b-b322-ae0fee14b365" />
+
+### 7.2.2 Mail List
+<img width="360" height="800" alt="Xend Mail List Screen" src="https://github.com/user-attachments/assets/c8f7edfa-6514-4510-88a3-09994d276398" />
+
+### 7.2.3 Mail Compose
+<img width="360" height="800" alt="Xend Compose with Keyboard" src="https://github.com/user-attachments/assets/1f169267-1f21-4024-a533-eaf569f4d258" />
+
+
