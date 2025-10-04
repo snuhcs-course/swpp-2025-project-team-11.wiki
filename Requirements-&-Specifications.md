@@ -177,6 +177,7 @@ As a **user managing groups**, I want to set both group-level rules and individu
 # 7. User Interface Requirements
 
 ## 7.1 Workflow
+<img width="2560" height="4588" alt="Group 1" src="https://github.com/user-attachments/assets/f7b66395-a980-40fe-b221-c8a3828bd0b8" />
 
 ## 7.2 Views
 ### 7.2.1 Login
@@ -187,5 +188,25 @@ As a **user managing groups**, I want to set both group-level rules and individu
 
 ### 7.2.3 Mail Compose
 <img width="360" height="800" alt="Xend Compose with Keyboard" src="https://github.com/user-attachments/assets/1f169267-1f21-4024-a533-eaf569f4d258" />
+
+### 7.2.4 AI-generated Reply Options
+<img width="360" height="800" alt="Xend Improved Reply Options" src="https://github.com/user-attachments/assets/ed902b8f-ee82-4497-a4a2-0588cd898c21" />
+
+### 7.2.5 Custom Template Library
+<img width="360" height="800" alt="Xend Template Library" src="https://github.com/user-attachments/assets/aecfea72-0892-4183-b943-9ad44c8de14c" />
+
+### 7.2.6 Mail Reply
+<img width="360" height="800" alt="Xend Direct Compose with Context" src="https://github.com/user-attachments/assets/e29c187e-516f-4be2-ae77-f2ff5b466531" />
+
+### 7.2.7 Contact List
+<img width="360" height="800" alt="Xend Contacts Screen" src="https://github.com/user-attachments/assets/ea1a3010-85fd-4149-b5be-22c8ca1a0593" />
+<img width="360" height="800" alt="Xend Contacts Screen2" src="https://github.com/user-attachments/assets/27251716-a618-4e17-ab80-a8e86334cd9f" />
+
+### 7.2.8 AI Attachment Analysis
+<img width="360" height="800" alt="Xend AI Analysis Popup" src="https://github.com/user-attachments/assets/d60be45c-d7f7-415c-9d88-e727bd44d5be" />
+
+### 7.2.9 Group Management
+<img width="360" height="800" alt="Xend Group Detail Screen" src="https://github.com/user-attachments/assets/047afc69-1db5-48e4-ad2e-63df6e6e81f5" />
+
 
 
