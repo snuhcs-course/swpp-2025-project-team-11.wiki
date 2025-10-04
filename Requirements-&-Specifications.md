@@ -25,7 +25,7 @@ Specifically, our primary user groups are:
 
 # 4. Competitive Landscape
 
-| Feature | Gmail Smart Compose | Copilot (outlook) | [Ellie.ai](http://ellie.ai/) | **Xend (Ours)** |
+| Feature | Gmail Smart Compose | Copilot (outlook) | Ellie.ai | **Xend (Ours)** |
 | --- | --- | --- | --- | --- |
 | Relationship-based tone | X | X | X | O |
 | Custom group rules/templates | X | X | X | O |
