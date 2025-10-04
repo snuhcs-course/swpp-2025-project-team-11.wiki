@@ -177,10 +177,11 @@ As a **user managing groups**, I want to set both group-level rules and individu
 # 7. User Interface Requirements
 
 ## 7.1 Workflow
-<img width="2560" height="4588" alt="Group 1" src="https://github.com/user-attachments/assets/f7b66395-a980-40fe-b221-c8a3828bd0b8" />
+![Group 1](https://github.com/user-attachments/assets/8585237c-1cd7-4dd2-a43c-b0f91984a8e4)
 
 ## 7.2 Views
 ### 7.2.1 Login
+
 <img width="360" height="800" alt="Xend Login Screen" src="https://github.com/user-attachments/assets/b9eaa539-f718-420b-b322-ae0fee14b365" />
 
 ### 7.2.2 Mail List
@@ -199,8 +200,10 @@ As a **user managing groups**, I want to set both group-level rules and individu
 <img width="360" height="800" alt="Xend Direct Compose with Context" src="https://github.com/user-attachments/assets/e29c187e-516f-4be2-ae77-f2ff5b466531" />
 
 ### 7.2.7 Contact List
-<img width="360" height="800" alt="Xend Contacts Screen" src="https://github.com/user-attachments/assets/ea1a3010-85fd-4149-b5be-22c8ca1a0593" />
-<img width="360" height="800" alt="Xend Contacts Screen2" src="https://github.com/user-attachments/assets/27251716-a618-4e17-ab80-a8e86334cd9f" />
+<p>
+  <img width="360" height="800" alt="Xend Contacts Screen" src="https://github.com/user-attachments/assets/ea1a3010-85fd-4149-b5be-22c8ca1a0593" />
+  <img width="360" height="800" alt="Xend Contacts Screen2" src="https://github.com/user-attachments/assets/27251716-a618-4e17-ab80-a8e86334cd9f" />
+</p>
 
 ### 7.2.8 AI Attachment Analysis
 <img width="360" height="800" alt="Xend AI Analysis Popup" src="https://github.com/user-attachments/assets/d60be45c-d7f7-415c-9d88-e727bd44d5be" />
