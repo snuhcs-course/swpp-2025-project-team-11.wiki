@@ -1023,3 +1023,138 @@ UI 최종 검토
  지금까지 구현한 api 가이드라인 작성 및 안드로이드 협업
 
 ⚠️Blockers:
+
+# 2025-10-03(15:00 - 15:45)
+
+## 🧑‍💻김소원(PM)
+
+✅Today:
+
+문서 작성
+
+🛠️Tomorrow:
+
+문서 작성
+
+⚠️Blockers:
+
+## 🧑‍💻맹준호
+
+✅Today: 
+
+🛠️Tomorrow: 
+
+코드 보완
+
+⚠️Blockers:
+
+## 🧑‍💻박재완
+
+✅Today: 
+
+메일 생성 구현 중
+
+🛠️Tomorrow:
+
+메일 생성, 전송 구현
+
+⚠️Blockers: 
+
+## 🧑‍💻우수연
+
+✅Today: 
+
+로그인 DB 관련 이슈 해결
+
+🛠️Tomorrow:
+
+API 명세 수정 및 코드 리뷰
+
+⚠️Blockers: 
+
+## 🧑‍💻이상우
+
+✅Today: 
+
+메일 조회, 전송 API 수정
+
+🛠️Tomorrow:
+
+메일 전송 API 연결
+
+⚠️Blockers:
+
+## 회의 내용 요약
+
+1. 화면 이동
+    1. 1시간
+2. 메일 조회 API
+3. 메일 생성
+    1. 2시간
+4. 메일 전송
+
+내일 9시 비대면
+
+1. 회고
+2. 주요 기능
+3. 스케쥴 시트 작성
+
+# 2025-10-04(21:00 - 22:30)
+
+## 🧑‍💻김소원(PM)
+
+✅Today:
+
+문서 작성
+
+🛠️Tomorrow:
+
+문서 작성
+
+⚠️Blockers:
+
+## 🧑‍💻맹준호
+
+✅Today: 
+
+🛠️Tomorrow: 
+
+환경변수 처리
+
+⚠️Blockers:
+
+## 🧑‍💻박재완
+
+✅Today: 
+
+🛠️Tomorrow:
+
+메일 생성 PR 
+
+⚠️Blockers: 
+
+## 🧑‍💻우수연
+
+✅Today: 
+
+API 명세 수정
+
+🛠️Tomorrow:
+
+⚠️Blockers: 
+
+## 🧑‍💻이상우
+
+✅Today: 
+
+🛠️Tomorrow:
+
+영상 제작(편집)
+
+⚠️Blockers:
+
+## 회의 내용 요약
+
+다음 iteration 때 안드로이드 MVVM 구조로 리팩토링하기
+
+iteration 2 스케쥴 시트 작성
