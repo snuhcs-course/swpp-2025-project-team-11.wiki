@@ -1129,7 +1129,7 @@ Response 200
 
 - Unit tests with JUnit + MockK + Coroutines Test + Turbine (Flow).
 - UI/Instrumentation with Espresso (and Espresso-Intents where needed).
-- MockWebServer to simulate REST and **SSE** (chunked/slow/aborted).
+- MockWebServer to simulate REST and SSE (chunked/slow/aborted).
 - Coverage collected with JaCoCo; thresholds will be finalized and enforced in CI from Iteration 3.
 
 **Project Structure**
