@@ -1178,7 +1178,7 @@ API 문서 자동화
 ✅Today: 
 
 🛠️Tomorrow: 
-
+안드로이드 메일 조회 API 연동
 ⚠️Blockers:
 
 ## 🧑‍💻박재완
