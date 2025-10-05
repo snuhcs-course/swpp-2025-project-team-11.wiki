@@ -1158,3 +1158,54 @@ API 명세 수정
 다음 iteration 때 안드로이드 MVVM 구조로 리팩토링하기
 
 iteration 2 스케쥴 시트 작성
+
+# 2025-10-04(21:00 - 22:30)
+
+## 🧑‍💻김소원(PM)
+
+✅Today:
+
+문서 작성(Design Documents, README.md 등)
+
+🛠️Tomorrow:
+
+API 문서 자동화
+
+⚠️Blockers:
+
+## 🧑‍💻맹준호
+
+✅Today: 
+
+🛠️Tomorrow: 
+
+⚠️Blockers:
+
+## 🧑‍💻박재완
+
+✅Today: 
+메일 생성 PR 
+
+🛠️Tomorrow:
+
+⚠️Blockers: 
+
+## 🧑‍💻우수연
+
+✅Today: 
+
+🛠️Tomorrow:
+
+⚠️Blockers: 
+
+## 🧑‍💻이상우
+
+✅Today: 
+영상 제작(편집)
+
+🛠️Tomorrow:
+
+
+⚠️Blockers:
+
+
