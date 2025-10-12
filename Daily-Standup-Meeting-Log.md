@@ -1208,4 +1208,90 @@ API 문서 자동화
 
 ⚠️Blockers:
 
+# 2025-10-10(19:30 - 21:00)
+요약: 프론트엔드 코드 리팩토링, 연락처 API 개발
 
+## 🧑‍💻김소원
+
+✅Today: 메일 API 리팩토링
+
+🛠️Tomorrow:
+
+API 문서 관련 PR
+DB 스키마 수정
+
+⚠️Blockers:
+
+## 🧑‍💻맹준호(PM)
+
+✅Today: 메일 불러오기 연동
+
+🛠️Tomorrow: 
+
+⚠️Blockers: 연동중 오류 발생
+
+## 🧑‍💻박재완
+
+✅Today: 
+
+🛠️Tomorrow:
+
+⚠️Blockers: 연락처 UI 구현
+
+## 🧑‍💻우수연
+
+✅Today: 로컬 LLM 조사
+
+🛠️Tomorrow: 프롬프트 구상
+
+⚠️Blockers: 
+
+## 🧑‍💻이상우
+
+✅Today: 
+
+🛠️Tomorrow: 코드 리팩토링 및 피그마 그룹 옵션 추천 기능 디자인
+
+⚠️Blockers:
+
+# 2025-10-11(22:00 - 22:30)
+
+## 🧑‍💻김소원
+
+✅Today: 
+
+🛠️Tomorrow:API 문서 PR
+
+⚠️Blockers:
+
+## 🧑‍💻맹준호(PM)
+
+✅Today:
+
+🛠️Tomorrow: 문서 정리
+
+⚠️Blockers: 
+
+## 🧑‍💻박재완
+
+✅Today: 
+
+🛠️Tomorrow:
+
+⚠️Blockers: 
+
+## 🧑‍💻우수연
+
+✅Today: 메일 프롬프트 구상
+
+🛠️Tomorrow: 백엔드 API 정리
+
+⚠️Blockers: 
+
+## 🧑‍💻이상우
+
+✅Today: 코드 리팩토링 PR
+
+🛠️Tomorrow: 피그마 그룹 옵션 추천 기능 디자인
+
+⚠️Blockers:
