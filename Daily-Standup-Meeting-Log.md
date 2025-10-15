@@ -1295,3 +1295,130 @@ DB 스키마 수정
 🛠️Tomorrow: 피그마 그룹 옵션 추천 기능 디자인
 
 ⚠️Blockers:
+
+# 2025-10-12(22:00 - 22:30)
+
+## 🧑‍💻김소원
+
+✅Today: DB스키마 수정
+
+🛠️Tomorrow: 문서 자동화 PR
+
+⚠️Blockers: 시험
+
+## 🧑‍💻맹준호(PM)
+
+✅Today: 문서 정리, 코드 리팩토링
+
+🛠️Tomorrow: 메일함 구현
+
+⚠️Blockers: 
+
+## 🧑‍💻박재완
+
+✅Today: 주소록 UI
+
+🛠️Tomorrow: 주소록 ViewModel설계
+
+⚠️Blockers: 
+
+## 🧑‍💻우수연
+
+✅Today: 백엔드 API정리
+
+🛠️Tomorrow: 백엔드 추가 구현
+
+⚠️Blockers: 
+
+## 🧑‍💻이상우
+
+✅Today: 코드 리팩토링 수정
+
+🛠️Tomorrow: 피그마 디자인
+
+⚠️Blockers:
+
+# 2025-10-13(22:00 - 22:30)
+
+## 🧑‍💻김소원
+
+✅Today: API문서 PR
+
+🛠️Tomorrow: 도메인 등록
+
+⚠️Blockers:
+
+## 🧑‍💻맹준호(PM)
+
+✅Today: 메일함 구현중
+
+🛠️Tomorrow: 기능 연결
+
+⚠️Blockers: 
+
+## 🧑‍💻박재완
+
+✅Today: 주소록 구현중
+
+🛠️Tomorrow: 연락처 추가 구현
+
+⚠️Blockers: 
+
+## 🧑‍💻우수연
+
+✅Today: 백엔드 분담
+
+🛠️Tomorrow: api 리뷰
+
+⚠️Blockers: 
+
+## 🧑‍💻이상우
+
+✅Today: 피그마 보완
+
+🛠️Tomorrow: 피그마 UI 반영
+
+⚠️Blockers:
+
+# 2025-10-14(22:00 - 22:50)
+
+## 🧑‍💻김소원
+
+✅Today: 도메인 등록/ 로그인 오류 수정
+
+🛠️Tomorrow: api 수정
+
+⚠️Blockers:
+
+## 🧑‍💻맹준호(PM)
+
+✅Today: 로그인 오류 수정/ 메일함 기능 연결
+
+🛠️Tomorrow: 문서 정리, 기능 연결
+
+⚠️Blockers: 
+
+## 🧑‍💻박재완
+
+✅Today: 더미 기반 연락처 구현
+
+🛠️Tomorrow: 연락처 추가 보완/ 서버 연동
+
+⚠️Blockers: 
+
+## 🧑‍💻우수연
+
+✅Today: api 리뷰
+
+🛠️Tomorrow: 백엔드 테스트 코드 생성
+
+⚠️Blockers: 
+
+## 🧑‍💻이상우
+
+✅Today: 피그마 UI 반영
+
+🛠️Tomorrow: 메일 작성 디자인
+
+⚠️Blockers:
+
