@@ -1422,3 +1422,45 @@ DB 스키마 수정
 
 ⚠️Blockers:
 
+# 2025-10-15(21:00 - 21:40)
+
+## 🧑‍💻김소원
+
+✅Today: api 수정, 로그인 오류 수정
+
+🛠️Tomorrow: 개인정보 마스킹
+
+⚠️Blockers:
+
+## 🧑‍💻맹준호(PM)
+
+✅Today: 문서 정리, 기능 연결
+
+🛠️Tomorrow: 브랜치 병합
+
+⚠️Blockers: 
+
+## 🧑‍💻박재완
+
+✅Today: PR버그 수정, 애니메이션 수정
+
+🛠️Tomorrow: 연락처 추가 api 연결
+
+⚠️Blockers: 
+
+## 🧑‍💻우수연
+
+✅Today: api 리뷰
+
+🛠️Tomorrow: 백엔드 테스트 로직 구성
+
+⚠️Blockers: 
+
+## 🧑‍💻이상우
+
+✅Today: 피그마 UI 구성
+
+🛠️Tomorrow: UI 구성
+
+⚠️Blockers:
+
