@@ -54,10 +54,12 @@
 
 
 ### 2.2.2 Backend Class Diagram (high-level)
-<img width="3840" alt="Untitled diagram _ Mermaid Chart-2025-10-05-140938" src="https://github.com/user-attachments/assets/310cd775-0582-4045-8692-d9ed4a2f04e7" />
+<img width="1788" height="1250" alt="mermaid-diagram-2025-10-16-100732" src="https://github.com/user-attachments/assets/b6a0fa4c-dfba-4955-8abe-3e2c7e0e8360" />
+
 
 ### 2.2.3 DB Model (ER Diagram)
-<img width="1952" alt="Untitled diagram _ Mermaid Chart-2025-10-05-141019" src="https://github.com/user-attachments/assets/16223dfa-0ef2-463d-a4d6-4082527ff66f" />
+<img width="2605" height="3500" alt="Untitled diagram-2025-10-15-124411" src="https://github.com/user-attachments/assets/8e486eb7-06f3-4b39-a2e1-2252400b9115" />
+
 
 ## 2.3 Implementation Details
 
