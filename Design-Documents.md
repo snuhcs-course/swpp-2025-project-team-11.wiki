@@ -50,7 +50,8 @@
 ## 2.2 Class Diagrams and Data Models
 
 ### 2.2.1 Android Class Diagram (high-level)
-<img width="3840" alt="Untitled diagram _ Mermaid Chart-2025-10-05-140910" src="https://github.com/user-attachments/assets/1847fdba-3aa3-4273-b3f9-fd33c20a6b0b" />
+<img width="1788" alt="mermaid-diagram-2025-10-16-100732" src="https://github.com/user-attachments/assets/55a5f69b-7ce6-4850-a31e-877a1d4066a3" />
+
 
 
 ### 2.2.2 Backend Class Diagram (high-level)
@@ -58,7 +59,7 @@
 
 
 ### 2.2.3 DB Model (ER Diagram)
-<img width="1952" alt="Untitled diagram _ Mermaid Chart-2025-10-05-141019" src="https://github.com/user-attachments/assets/16223dfa-0ef2-463d-a4d6-4082527ff66f" />
+<img width="2605" alt="Untitled diagram-2025-10-15-124411" src="https://github.com/user-attachments/assets/4831f000-7bcb-4b23-a638-f183004d7f67" />
 
 
 ## 2.3 Implementation Details
