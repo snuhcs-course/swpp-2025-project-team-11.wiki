@@ -6,6 +6,7 @@
 | Version | Date | Description |
 | --- | --- | --- |
 | 1.0 | 2025-10-05 | Initial draft |
+| 2.0 | 2025-10-16 | Diagram changed |
 
 # 2. System Design
 
