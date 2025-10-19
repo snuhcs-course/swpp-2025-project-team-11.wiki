@@ -1464,3 +1464,129 @@ DB 스키마 수정
 
 ⚠️Blockers:
 
+# 2025-10-16(18:50 - 19:00)
+
+## 🧑‍💻김소원
+
+✅Today: 개인정보 마스킹
+
+🛠️Tomorrow:
+
+⚠️Blockers:
+
+## 🧑‍💻맹준호(PM)
+
+✅Today: 버그 수정, 브랜치 중복 병합
+
+🛠️Tomorrow:
+
+⚠️Blockers: 
+
+## 🧑‍💻박재완
+
+✅Today: 연락처 추가 api 연결
+
+🛠️Tomorrow:
+
+⚠️Blockers: 
+
+## 🧑‍💻우수연
+
+✅Today: 백엔드 테스트 로직 구성
+
+🛠️Tomorrow: 
+
+⚠️Blockers: 
+
+## 🧑‍💻이상우
+
+✅Today: UI 구성중
+
+🛠️Tomorrow: 
+
+⚠️Blockers:
+
+# 2025-10-17(22:00 - 22:30)
+
+## 🧑‍💻김소원
+
+✅Today: 개인정보 마스킹/ 답장 선택지
+
+🛠️Tomorrow: 기능 완성
+
+⚠️Blockers:
+
+## 🧑‍💻맹준호(PM)
+
+✅Today: 글씨 옵션
+
+🛠️Tomorrow: 메일 저장/ 검색/ 모델 선택 구현
+
+⚠️Blockers: 
+
+## 🧑‍💻박재완
+
+✅Today: 연락처 추가 통신, 코드 수정, 메일 생성 오류 수정
+
+🛠️Tomorrow: 그룹 생성 기능 완료
+
+⚠️Blockers: 
+
+## 🧑‍💻우수연
+
+✅Today: 실시간 연결 기능 구성
+
+🛠️Tomorrow: 연결 기능 구현
+
+⚠️Blockers: 
+
+## 🧑‍💻이상우
+
+✅Today: 
+
+🛠️Tomorrow: 로그인 창 디자인, 템플릿 처리
+
+⚠️Blockers:
+
+# 2025-10-18(22:00 - 22:30)
+
+## 🧑‍💻김소원
+
+✅Today: 답장 선택지 구현
+
+🛠️Tomorrow: 구현 기능 보완
+
+⚠️Blockers:
+
+## 🧑‍💻맹준호(PM)
+
+✅Today: 메일 저장/ 검색/ 오류 수정중
+
+🛠️Tomorrow: 버그 수정, 2주기 마무리
+
+⚠️Blockers: 
+
+## 🧑‍💻박재완
+
+✅Today: 그룹 생성 기능 완료, 메일 프롬프트 구현중
+
+🛠️Tomorrow:
+
+⚠️Blockers: 
+
+## 🧑‍💻우수연
+
+✅Today: 실시간 기능 구현중
+
+🛠️Tomorrow: 
+
+⚠️Blockers: 
+
+## 🧑‍💻이상우
+
+✅Today: 템플릿 처리
+
+🛠️Tomorrow: 
+
+⚠️Blockers:
+
