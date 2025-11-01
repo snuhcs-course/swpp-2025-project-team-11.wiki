@@ -880,30 +880,215 @@ POST /contact/groups
 
 ```
 /app
-  ├─ src/test/java/...           # Unit tests (ViewModel, Repository, Utils)
-  └─ src/androidTest/java/...    # UI & integration (Espresso + MockWebServer)
+  ├─ src/test/java/com/fiveis/xend/           # Unit tests
+  │   ├─ ui/
+  │   │   ├─ view/
+  │   │   │   ├─ ReplyComposeViewModelTest.kt
+  │   │   │   └─ MailDetailViewModelTest.kt
+  │   │   ├─ compose/
+  │   │   │   ├─ MailComposeViewModelTest.kt
+  │   │   │   └─ SendMailViewModelTest.kt
+  │   │   ├─ inbox/InboxViewModelTest.kt
+  │   │   ├─ search/SearchViewModelTest.kt
+  │   │   ├─ login/LoginViewModelTest.kt
+  │   │   └─ contactbook/
+  │   │       ├─ ContactBookViewModelTest.kt
+  │   │       ├─ AddContactViewModelTest.kt
+  │   │       ├─ ContactDetailViewModelTest.kt
+  │   │       ├─ GroupDetailViewModelTest.kt
+  │   │       └─ AddGroupViewModelTest.kt
+  │   ├─ network/
+  │   │   ├─ MailReplySseClientTest.kt
+  │   │   ├─ MailComposeSseClientTest.kt
+  │   │   ├─ MailComposeWebSocketClientTest.kt
+  │   │   ├─ RetrofitClientTest.kt
+  │   │   ├─ TokenRefreshAuthenticatorTest.kt
+  │   │   └─ ReplyOptionInfoTest.kt
+  │   ├─ data/
+  │   │   ├─ database/
+  │   │   │   └─ ConvertersTest.kt
+  │   │   ├─ model/
+  │   │   │   ├─ EmailItemTest.kt
+  │   │   │   ├─ ContactTest.kt
+  │   │   │   ├─ GroupTest.kt
+  │   │   │   ├─ AuthResponseTest.kt
+  │   │   │   └─ [other model tests]
+  │   │   ├─ repository/
+  │   │   │   ├─ ContactBookRepositoryTest.kt
+  │   │   │   └─ ContactBookUtilsTest.kt
+  │   │   └─ source/
+  │   │       └─ TokenManagerTest.kt
+  │   └─ ExampleUnitTest.kt
+  │
+  └─ src/androidTest/java/com/fiveis/xend/    # UI & integration tests
+      ├─ ui/
+      │   ├─ compose/MailComposeScreenIntegrationTest.kt
+      │   ├─ inbox/InboxScreenIntegrationTest.kt
+      │   ├─ search/SearchScreenIntegrationTest.kt
+      │   ├─ login/LoginScreenIntegrationTest.kt
+      │   ├─ contactbook/
+      │   │   ├─ ContactBookScreenIntegrationTest.kt
+      │   │   ├─ ContactDetailScreenIntegrationTest.kt
+      │   │   └─ GroupDetailScreenIntegrationTest.kt
+      │   └─ view/
+      │       ├─ MailDetailScreenIntegrationTest.kt
+      │       └─ ReplyComposeScreenIntegrationTest.kt
+      ├─ integration/
+      │   ├─ MailComposeIntegrationTest.kt
+      │   ├─ ContactBookIntegrationTest.kt
+      │   ├─ TokenRefreshIntegrationTest.kt
+      │   ├─ NavigationIntegrationTest.kt
+      │   └─ InboxViewModelRepositoryIntegrationTest.kt
+      ├─ network/
+      │   ├─ MailComposeWebSocketIntegrationTest.kt
+      │   └─ MailReplySseIntegrationTest.kt
+      ├─ data/
+      │   ├─ database/EmailDaoIntegrationTest.kt
+      │   └─ source/TokenManagerIntegrationTest.kt
+      └─ ExampleInstrumentedTest.kt
 ```
 
 **Key Test Areas**
 
-- **ViewModel**
-    - Draft streaming state machine: Idle → Loading → Streaming (first sentence timing checked against NFR) → Completed.
-    - **SSE parser resilience**: event order (`ready → subject → body.delta* → done`), de-duplication, partial/merged chunks, early disconnects.
-    - Error handling: timeouts, malformed data, 4xx/5xx → user-visible error + retry.
-    - **Rules merge**: group defaults vs. per-contact overrides (override precedence).
-    - **PII masking utility**: pre/post LLM masking behaviors and edge cases.
-- **Repository/Model**
-    - DTO mapping and error translation.
-    - Attachment summary integration: reply suggestions reflect summarized key points.
-- **UI (Espresso / Compose UI tests if applicable)**
-    - Group & tone selection enables **Generate**; streaming shows a loading indicator and renders the first sentence promptly.
-    - Inline reply options (positive/neutral/firm) appear and can be inserted into the editor.
-    - Error surfaces (snackbar/toast) and **Retry** workflow.
+#### ViewModel Tests
+- **ReplyComposeViewModel**
+  - Draft streaming state machine: Idle → Loading → Streaming (first sentence timing checked against NFR) → Completed
+  - SSE parser resilience: event order (`ready → options → option.delta* → option.done → done`), de-duplication, partial/merged chunks, early disconnects
+  - Error handling: timeouts, malformed data, 4xx/5xx → user-visible error + retry
+  - Reply options (positive/neutral/firm) can be inserted into the editor
+
+- **MailComposeViewModel**
+  - WebSocket connection and message streaming
+  - Draft state management through streaming
+  - Subject and body generation with SSE
+  - First sentence timing verification
+  - Error recovery and retry logic
+
+- **InboxViewModel**
+  - Silent background sync without loading spinner
+  - Incremental email sync with `since_date`
+  - Pull-to-refresh functionality
+  - Pagination handling
+  - Cache-first architecture verification
+
+- **ContactBookViewModel / AddContactViewModel / GroupDetailViewModel**
+  - Rules merge: group defaults vs. per-contact overrides (override precedence)
+  - Contact/Group CRUD operations
+  - Prompt option selection and persistence
+
+#### Repository/Model Tests
+- **DTO mapping and serialization/deserialization**
+  - EmailItemTest, ContactTest, GroupTest, etc.
+  - JSON parsing edge cases
+
+- **Repository Tests**
+  - ContactBookRepositoryTest: API integration
+  - Error translation from API to domain layer
+  - Attachment summary integration: reply suggestions reflect summarized key points
+
+- **Database Tests**
+  - ConvertersTest: List<String> ↔ String conversion
+  - EmailDaoIntegrationTest: Room database operations
+  - Migration tests (v1→v2→v3)
+
+#### Network Tests
+- **SSE Client Tests (MailReplySseClientTest, MailComposeSseClientTest)**
+  - MockWebServer for SSE simulation
+  - Event parsing: `event:` / `data:` frames
+  - Chunked response handling
+  - Slow/aborted connection scenarios
+  - Reconnection logic
+
+- **WebSocket Client Tests (MailComposeWebSocketClientTest)**
+  - Connection establishment and heartbeat
+  - Message streaming and parsing
+  - Error handling and reconnection
+
+- **RetrofitClientTest**
+  - API client configuration
+  - Interceptor chain verification
+
+- **TokenRefreshAuthenticatorTest**
+  - Token refresh on 401 responses
+  - Concurrent request handling during refresh
+
+#### UI Tests (Espresso / Compose UI)
+- **MailComposeScreenIntegrationTest**
+  - Group & tone selection enables **Generate**
+  - Streaming shows loading indicator
+  - First sentence renders promptly
+  - Error surfaces (snackbar/toast) and **Retry** workflow
+
+- **ReplyComposeScreenIntegrationTest**
+  - Inline reply options (positive/neutral/firm) appear
+  - Options can be inserted into editor
+  - Streaming state visualization
+
+- **ContactBookScreenIntegrationTest**
+  - Contact/Group list display
+  - Add/Edit/Delete operations
+  - Navigation to detail screens
+
+- **InboxScreenIntegrationTest**
+  - Email list display from cache
+  - Pull-to-refresh triggers incremental sync
+  - Navigation to mail detail
+
+- **LoginScreenIntegrationTest**
+  - Google OAuth flow
+  - Token storage after login
+  - Navigation to inbox after auth
+
+#### Integration Tests
+- **MailComposeIntegrationTest**
+  - End-to-end compose flow: ViewModel + Repository + SSE/WebSocket
+  - Mock server responses
+  - State propagation through layers
+
+- **ContactBookIntegrationTest**
+  - Contact/Group CRUD with API
+  - Rules merge verification
+  - Prompt option association
+
+- **TokenRefreshIntegrationTest**
+  - Token expiration and refresh flow
+  - Authenticated request retry after refresh
+
+- **NavigationIntegrationTest**
+  - Screen transitions
+  - Back stack management
+
+- **InboxViewModelRepositoryIntegrationTest**
+  - ViewModel + Repository + Database
+  - Incremental sync verification
+  - Cache invalidation
+
+**Key Test Focus**
+
+- **PII masking utility**: pre/post LLM masking behaviors and edge cases (future implementation)
+- **Rules merge**: group defaults vs. per-contact overrides precedence
+- **SSE resilience**: event order, de-duplication, partial chunks, early disconnects
+- **NFR verification**: First sentence timing (< 3 seconds target)
+- **Error handling**: Network failures, malformed responses, timeout scenarios
+- **Database migrations**: v1→v2→v3 schema changes without data loss
 
 **Running Tests**
 
-- Android Studio: Run *Tests in '*`com.fiveis.xend'`
-- CI: run unit + instrumentation + coverage report
+- **Android Studio**: Run → Run 'Tests in 'com.fiveis.xend''
+- **Command Line**:
+  ```bash
+  # Unit tests
+  ./gradlew test
+
+  # Instrumentation tests
+  ./gradlew connectedAndroidTest
+
+  # Coverage report
+  ./gradlew jacocoTestReport
+  ```
+- **CI**: Automated execution on GitHub Actions with coverage threshold enforcement (Iteration 3+)
+
+---
 
 ### 3.1.2 Backend Testing Plan
 
@@ -919,28 +1104,208 @@ POST /contact/groups
 /xend-server
   ├─ manage.py
   ├─ apps/
-  │   ├─ user/tests/        # auth & user tests
-  │   ├─ mail/tests/           # OAuth/refresh/webhooks
-  │   ├─ contacts/tests/          # group rules & overrides
-  │   └─ ai/tests/              # prompt/rules, SSE, PII masking, attachments
-  └─ tests/                     # project-level integration/E2E
+  │   ├─ user/
+  │   │   └─ tests.py              # User model, auth tests
+  │   ├─ mail/
+  │   │   └─ tests.py              # OAuth, refresh, webhooks, Gmail API
+  │   ├─ contact/
+  │   │   └─ tests.py              # Contact/Group CRUD, rules, overrides
+  │   └─ ai/
+  │       └─ tests.py              # Prompt/rules, SSE, PII masking, attachments
+  └─ tests/                        # Project-level integration/E2E
       ├─ test_e2e_compose_flow.py
       └─ test_e2e_reply_with_pdf.py
+```
 
+**Test Structure by Module**
+
+#### apps/user/tests.py
+```python
+class UserModelTest(TestCase):
+    # User creation, constraints, validation
+
+class AuthViewTest(TestCase):
+    # Google OAuth code→token exchange
+    # Token refresh on expiration
+    # Logout and token invalidation
+    # Invalid/expired token handling
+    # User isolation (can't access other users' data)
+```
+
+#### apps/mail/tests.py
+```python
+class GoogleOAuthTest(TestCase):
+    # OAuth flow: code → access_token + refresh_token
+    # Scope verification (Gmail read/send)
+    # Token refresh when expired
+    # Error handling: invalid code, network failure
+
+class GmailAPITest(TestCase):
+    # Email list fetching with pagination
+    # Email detail retrieval
+    # Email sending
+    # Attachment handling
+    # Error scenarios: 401, 403, 500
+
+class MailWebhookTest(TestCase):
+    # Gmail push notification handling (future)
+```
+
+#### apps/contact/tests.py
+```python
+class ContactGroupCRUDTest(TestCase):
+    # Contact/Group create, read, update, delete
+    # User isolation (can't access other users' contacts)
+
+class PromptRulesMergeTest(TestCase):
+    # Group default rules
+    # Per-contact overrides
+    # Override precedence: contact > group > default
+    # Placeholder substitution: {sender_name}, {recipient_name}
+    # Missing field fallback
+
+class PromptOptionTest(TestCase):
+    # Prompt option CRUD
+    # Association with groups
+    # Fewshot body retrieval for groups/single contacts
+```
+
+#### apps/ai/tests.py
+```python
+class MailGenerateStreamViewTest(TestCase):
+    # SSE endpoint returns proper event stream
+    # Event sequence: ready → subject → body.delta* → done
+    # Payload validation: subject, body, to_emails
+    # Error event on LLM failure
+
+class MailReplyStreamViewTest(TestCase):
+    # Reply SSE: ready → options → option.delta* → option.done → done
+    # Multiple reply options (positive/neutral/firm)
+    # Proper JSON structure in data fields
+
+class PIIMaskingTest(TestCase):
+    # PII detection: email, phone, SSN, credit card
+    # Masking before LLM call
+    # Unmasking after LLM response
+    # Logs are redacted (no PII in logs)
+
+class PromptContextBuildingTest(TestCase):
+    # collect_prompt_context: fetches contact/group rules
+    # build_prompt_inputs: merges context + user input
+    # Fewshot retrieval: _fetch_fewshot_bodies_for_group/single
+    # Placeholder substitution in prompts
+
+class AttachmentSummaryTest(TestCase):
+    # PDF attachment detected
+    # Summary generated and merged into reply prompt
+    # Graceful fallback on summarizer failure
+    # Summary reflects key points in reply suggestions
+
+class SSEUtilsTest(SimpleTestCase):
+    # sse_event: proper formatting of event/id/data/retry
+    # heartbeat: sends comment lines
+    # Newline handling in data fields
+```
+
+#### tests/test_e2e_compose_flow.py
+```python
+class ComposeE2ETest(TestCase):
+    # End-to-end: user login → select contact/group → generate draft
+    # Full SSE stream: ready → subject → body.delta → done
+    # Rules applied correctly
+    # Draft saved to SentMail after streaming completes
+```
+
+#### tests/test_e2e_reply_with_pdf.py
+```python
+class ReplyWithPDFE2ETest(TestCase):
+    # End-to-end: user views email with PDF attachment
+    # PDF summary extracted
+    # Reply options generated with summary context
+    # SSE stream: ready → options → option.delta → option.done → done
+    # Options reflect PDF content
 ```
 
 **Key Test Focus**
 
-- **Auth/OAuth**: code→token exchange, refresh, expired/invalid tokens, scope handling, user isolation.
-- **PII masking**: applied before/after LLM calls; logs redacted.
-- **Groups/Templates**: group defaults vs. per-contact overrides precedence; placeholder substitution and missing-field fallback.
-- **Attachments**: PDF summary merged into reply suggestions; graceful fallback on summarizer failure.
-- **SSE contract**: valid `event:`/`data:` frames, ordering, chunking/early disconnect handling.
+- **Auth/OAuth**: code→token exchange, refresh, expired/invalid tokens, scope handling, user isolation
+- **PII masking**: applied before/after LLM calls; logs redacted
+- **Groups/Templates**: group defaults vs. per-contact overrides precedence; placeholder substitution and missing-field fallback
+- **Attachments**: PDF summary merged into reply suggestions; graceful fallback on summarizer failure
+- **SSE contract**: valid `event:`/`data:` frames, ordering, chunking/early disconnect handling
+- **Error handling**: Network failures, invalid payloads, LLM errors, timeout scenarios
+- **User isolation**: Users can only access their own emails, contacts, and groups
 
 **Running Tests**
 
-- Local/CI: `pytest` (with coverage report)
-- A small number of project-level integration tests validate end-to-end compose/reply flows.
+- **Local**:
+  ```bash
+  # All tests
+  pytest
+
+  # Specific module
+  pytest apps/ai/tests.py
+
+  # With coverage
+  pytest --cov=apps --cov-report=html
+
+  # Verbose output
+  pytest -v
+  ```
+
+- **CI**: GitHub Actions runs `pytest --cov` on every push/PR
+  - Coverage thresholds enforced from Iteration 3
+  - Integration tests run against staging environment
+
+**Mocking Strategy**
+
+- **Google OAuth/Gmail API**: Use `responses` or `requests-mock` to simulate OAuth flow and Gmail API responses
+- **LLM calls**: Mock `langchain` service to return predefined responses
+- **PDF summarizer**: Mock external PDF service to return sample summaries
+- **Time-sensitive tests**: Use `freezegun` to control current time
+
+**Test Data Factories**
+
+```python
+# Example using model_bakery
+from model_bakery import baker
+
+def test_contact_with_group():
+    group = baker.make('contact.Group', name='Colleagues')
+    contact = baker.make('contact.Contact', group=group, email='alice@example.com')
+    assert contact.group.name == 'Colleagues'
+```
+
+**Coverage Goals**
+
+- **Target**: 80%+ line coverage by Iteration 3
+- **Critical paths**: 100% coverage for auth, PII masking, rules merge, SSE streaming
+- **CI enforcement**: PRs blocked if coverage drops below threshold
+
+---
+
+## 3.2 Test Coverage Summary
+
+**Current Status (as of Iteration 3 planning)**
+
+| Component | Unit Tests | Integration Tests | Coverage Target |
+|-----------|------------|-------------------|-----------------|
+| Frontend ViewModel | ✅ Complete | ✅ Complete | 85%+ |
+| Frontend Repository | ✅ Complete | ✅ Complete | 80%+ |
+| Frontend Network | ✅ Complete | ✅ Complete | 85%+ |
+| Frontend UI | ⚠️ Partial | ✅ Complete | 70%+ |
+| Backend Auth | ✅ Complete | ✅ Complete | 90%+ |
+| Backend AI/SSE | ✅ Complete | ✅ Complete | 85%+ |
+| Backend Contacts | ✅ Complete | ✅ Complete | 80%+ |
+| Backend Mail | ✅ Complete | ⚠️ Partial | 80%+ |
+
+**Legend**: ✅ Complete | ⚠️ Partial | ❌ Not Started
+
+**Notes**:
+- JaCoCo coverage reports generated after every test run
+- Coverage thresholds will be strictly enforced in CI from Iteration 3
+- E2E tests validate critical user journeys end-to-end
+- Performance tests (first sentence timing < 3s) included in NFR validation suite
 
 ## 3.2 Acceptance Testing (User Stories)
 
