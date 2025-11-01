@@ -7,6 +7,8 @@
 | --- | --- | --- |
 | 1.0 | 2025-10-05 | Initial draft |
 | 2.0 | 2025-10-16 | Diagram changed |
+| 3.0 | 2025-11-02 | Backend API and Testing changed |
+
 
 # 2. System Design
 
@@ -67,39 +69,59 @@
 
 ### 2.3.1 Backend (Django REST)
 
-| Name | Domain | Method | URL |
-| --- | --- | --- | --- |
-| Obtain JWT Token | User | POST | /user/google/callback/ |
-| Reissue JWT Token | User | POST | /user/refresh/ |
-| Logout | User | POST | /user/logout/ |
-| Me | User | GET | /user/me |
-| List contacts | Contacts | GET | /contacts |
-| Create contact | Contacts | POST | /contacts |
-| Get contact | Contacts | GET | /contacts/{contact_id} |
-| Update contact | Contacts | PATCH | /contacts/{contact_id} |
-| Delete contact | Contacts | DELETE | /contacts/{contact_id} |
-| List groups | Groups | GET | /groups |
-| Create group | Groups | POST | /groups |
-| Get group | Groups | GET | /groups/{group_id} |
-| Update group | Groups | PATCH | /groups/{group_id} |
-| Delete group | Groups | DELETE | /groups/{group_id} |
-| Get group policy | Groups | GET | /groups/{group_id}/policy |
-| Update group policy | Groups | PATCH | /groups/{group_id}/policy |
-| List group members | Groups | GET | /groups/{group_id}/members |
-| Replace group members | Groups | PUT | /groups/{group_id}/members |
-| Get per-contact override | Groups | GET | /groups/{group_id}/contacts/{contact_id}/policy |
-| Update per-contact override | Groups | PATCH | /groups/{group_id}/contacts/{contact_id}/policy |
-| List templates | Templates | GET | /templates |
-| Create template | Templates | POST | /templates |
-| Get template | Templates | GET | /templates/{template_id} |
-| Update template | Templates | PATCH | /templates/{template_id} |
-| Delete template | Templates | DELETE | /templates/{template_id} |
-| Generate draft (SSE) | AI | POST | /ai/mail/generate/stream |
-| Realtime suggestion (SSE) | AI | POST | /ai/mail/suggest/stream |
-| Summarize attachments (async) | AI | POST | /ai/attachments/summarize |
-| List Gmail threads | Gmail | GET | /mail/threads |
-| Get Gmail thread | Gmail | GET | /mail/threads/{thread_id} |
-| Send email (via Gmail) | Gmail | POST | /mail/send |
+| Name                          | Domain         | Method | URL                                             |
+| ----------------------------- | -------------- | ------ | ----------------------------------------------- |
+| Obtain JWT Token              | User           | POST   | /user/google/callback/                          |
+| Reissue JWT Token             | User           | POST   | /user/refresh/                                  |
+| Logout                        | User           | POST   | /user/logout/                                   |
+| Me                            | User           | GET    | /user/me                                        |
+| List contacts                 | Contacts       | GET    | /contacts                                       |
+| Create contact                | Contacts       | POST   | /contacts                                       |
+| Get contact                   | Contacts       | GET    | /contacts/{contact_id}                          |
+| Update contact                | Contacts       | PATCH  | /contacts/{contact_id}                          |
+| Delete contact                | Contacts       | DELETE | /contacts/{contact_id}                          |
+| List groups                   | Groups         | GET    | /groups                                         |
+| Create group                  | Groups         | POST   | /groups                                         |
+| Get group                     | Groups         | GET    | /groups/{group_id}                              |
+| Update group                  | Groups         | PATCH  | /groups/{group_id}                              |
+| Delete group                  | Groups         | DELETE | /groups/{group_id}                              |
+| Get group policy              | Groups         | GET    | /groups/{group_id}/policy                       |
+| Update group policy           | Groups         | PATCH  | /groups/{group_id}/policy                       |
+| List group members            | Groups         | GET    | /groups/{group_id}/members                      |
+| Replace group members         | Groups         | PUT    | /groups/{group_id}/members                      |
+| Get per-contact override      | Groups         | GET    | /groups/{group_id}/contacts/{contact_id}/policy |
+| Update per-contact override   | Groups         | PATCH  | /groups/{group_id}/contacts/{contact_id}/policy |
+| List templates                | Templates      | GET    | /templates                                      |
+| Create template               | Templates      | POST   | /templates                                      |
+| Get template                  | Templates      | GET    | /templates/{template_id}                        |
+| Update template               | Templates      | PATCH  | /templates/{template_id}                        |
+| Delete template               | Templates      | DELETE | /templates/{template_id}                        |
+| Generate draft (SSE)          | AI             | POST   | /ai/mail/generate/stream                        |
+| Realtime suggestion (SSE)     | AI             | POST   | /ai/mail/suggest/stream                         |
+| Summarize attachments (async) | AI             | POST   | /ai/attachments/summarize                       |
+| List Gmail threads            | Gmail          | GET    | /mail/threads                                   |
+| Get Gmail thread              | Gmail          | GET    | /mail/threads/{thread_id}                       |
+| Send email (via Gmail)        | Gmail          | POST   | /mail/send                                      |
+| Generate reply options (SSE)  | AI             | POST   | /ai/mail/reply/stream                           |
+| List emails                   | Mail           | GET    | /mail/emails                                    |
+| Get email detail              | Mail           | GET    | /mail/emails/{message_id}                       |
+| Mark email read/unread        | Mail           | PATCH  | /mail/emails/{message_id}/read                  |
+| Send email                    | Mail           | POST   | /mail/emails/send                               |
+| Test mail                     | Mail           | GET    | /mail/test                                      |
+| List prompt options           | Prompt Options | GET    | /contact/prompt-options                         |
+| Create prompt option          | Prompt Options | POST   | /contact/prompt-options                         |
+| Get prompt option             | Prompt Options | GET    | /contact/prompt-options/{id}                    |
+| Update prompt option          | Prompt Options | PATCH  | /contact/prompt-options/{id}                    |
+| Delete prompt option          | Prompt Options | DELETE | /contact/prompt-options/{id}                    |
+| Get contact context           | Contacts       | GET    | /contact/{contact_id}/context                   |
+| Update contact context        | Contacts       | PATCH  | /contact/{contact_id}/context                   |
+| Delete contact context        | Contacts       | DELETE | /contact/{contact_id}/context                   |
+| List contact groups           | Groups         | GET    | /contact/groups                                 |
+| Create contact group          | Groups         | POST   | /contact/groups                                 |
+| Get contact group             | Groups         | GET    | /contact/groups/{id}                            |
+| Update contact group          | Groups         | PATCH  | /contact/groups/{id}                            |
+| Delete contact group          | Groups         | DELETE | /contact/groups/{id}                            |
+
 
 Conventions
 
@@ -597,6 +619,34 @@ Response 202
 
 ```
 
+### 6-4. Generate reply options (SSE)
+
+POST /ai/mail/reply/stream/
+
+Request
+
+```json
+{
+  "message_id": "m123",
+  "context": "Client asked for deadline update",
+  "tone": "Polite",
+  "language": "English"
+}
+```
+
+**SSE stream (example)**
+
+```
+event: ready
+data: {"ts":1730523001000}
+
+event: reply_option.delta
+data: {"seq":0,"text":"Thank you for your update — I’ll review the revised schedule and get back to you shortly."}
+
+event: done
+data: {"reason":"stop"}
+```
+
 - Worker extracts text and stores a short summary for retrieval.
 
 ---
@@ -666,6 +716,151 @@ Response 200
 
 ```json
 { "message_id": "gmail-message-999", "thread_id": "t123" }
+```
+
+### 7-4. Send email
+
+POST /mail/emails/send
+
+Request
+
+```json
+{
+  "subject": "Follow-up",
+  "body": "Hi, just checking in...",
+  "to": ["client@example.com"],
+  "cc": [],
+  "attachments": []
+}
+```
+
+Response 200
+
+```json
+{ "message_id": "m999" }
+```
+
+### 7-5. Test mail
+
+GET /mail/test
+
+Response 200
+
+```json
+{ "status": "ok" }
+```
+
+### 8-1. List prompt options
+
+GET /contact/prompt-options
+
+Response 200
+
+```json
+{
+  "items": [
+    {
+      "id": 1,
+      "name": "Polite",
+      "tone": "Polite",
+      "system_prompt": "You are a helpful assistant."
+    }
+  ]
+}
+```
+
+### 8-2. Create prompt option
+
+POST /contact/prompt-options
+
+Request
+```json
+{
+  "name": "Friendly",
+  "tone": "Casual",
+  "system_prompt": "Be friendly but concise."
+}
+```
+
+Response 201
+
+```json
+{
+  "id": 2,
+  "name": "Friendly",
+  "tone": "Casual"
+}
+```
+### 8-3. Get / Update / Delete prompt option
+
+GET /contact/prompt-options/{id}
+PATCH /contact/prompt-options/{id}
+DELETE /contact/prompt-options/{id}
+
+Request (PATCH)
+
+```json
+{ "tone": "Formal" }
+```
+
+Response 200
+```json
+{
+  "id": 2,
+  "name": "Friendly",
+  "tone": "Formal"
+}
+```
+### 9-1. Get contact context
+
+GET /contact/{contact_id}/context
+
+Response 200
+```json
+{
+  "contact_id": "c101",
+  "recent_topics": [
+    "Project feedback",
+    "Budget review"
+  ],
+  "notes": "Prefers concise messages"
+}
+```
+
+### 9-2. Update contact context
+
+PATCH /contact/{contact_id}/context
+
+Request
+```json
+{ "notes": "Updated after last meeting" }
+```
+
+Response 200
+```json
+{
+  "contact_id": "c101",
+  "notes": "Updated after last meeting"
+}
+```
+
+### 10-1. List groups
+
+GET /contact/groups
+
+Response 200
+```json
+{
+  "items": [
+    { "id": 1, "name": "VIP Clients" }
+  ]
+}
+```
+### 10-2. Create / Update / Delete group
+
+POST /contact/groups
+```json
+{ "name": "New Clients" }
 ```
 
 # 3. Testing Plan
