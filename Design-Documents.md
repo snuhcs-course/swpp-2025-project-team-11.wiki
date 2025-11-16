@@ -8,6 +8,7 @@
 | 1.0 | 2025-10-05 | Initial draft |
 | 2.0 | 2025-10-16 | Diagram changed |
 | 3.0 | 2025-11-02 | Backend API and Testing changed |
+| 4.0 | 2025-11-16 | Android class diagram, Backend API and Testing updated |
 
 
 # 2. System Design
@@ -67,68 +68,60 @@
 
 ## 2.3 Implementation Details
 
-### 2.3.1 Backend (Django REST)
+### 2.3.1 Backend API (Django REST)
 
-| Name                          | Domain         | Method | URL                                             |
-| ----------------------------- | -------------- | ------ | ----------------------------------------------- |
-| Obtain JWT Token              | User           | POST   | /user/google/callback/                          |
-| Reissue JWT Token             | User           | POST   | /user/refresh/                                  |
-| Logout                        | User           | POST   | /user/logout/                                   |
-| Me                            | User           | GET    | /user/me                                        |
-| List contacts                 | Contacts       | GET    | /contacts                                       |
-| Create contact                | Contacts       | POST   | /contacts                                       |
-| Get contact                   | Contacts       | GET    | /contacts/{contact_id}                          |
-| Update contact                | Contacts       | PATCH  | /contacts/{contact_id}                          |
-| Delete contact                | Contacts       | DELETE | /contacts/{contact_id}                          |
-| List groups                   | Groups         | GET    | /groups                                         |
-| Create group                  | Groups         | POST   | /groups                                         |
-| Get group                     | Groups         | GET    | /groups/{group_id}                              |
-| Update group                  | Groups         | PATCH  | /groups/{group_id}                              |
-| Delete group                  | Groups         | DELETE | /groups/{group_id}                              |
-| Get group policy              | Groups         | GET    | /groups/{group_id}/policy                       |
-| Update group policy           | Groups         | PATCH  | /groups/{group_id}/policy                       |
-| List group members            | Groups         | GET    | /groups/{group_id}/members                      |
-| Replace group members         | Groups         | PUT    | /groups/{group_id}/members                      |
-| Get per-contact override      | Groups         | GET    | /groups/{group_id}/contacts/{contact_id}/policy |
-| Update per-contact override   | Groups         | PATCH  | /groups/{group_id}/contacts/{contact_id}/policy |
-| List templates                | Templates      | GET    | /templates                                      |
-| Create template               | Templates      | POST   | /templates                                      |
-| Get template                  | Templates      | GET    | /templates/{template_id}                        |
-| Update template               | Templates      | PATCH  | /templates/{template_id}                        |
-| Delete template               | Templates      | DELETE | /templates/{template_id}                        |
-| Generate draft (SSE)          | AI             | POST   | /ai/mail/generate/stream                        |
-| Realtime suggestion (SSE)     | AI             | POST   | /ai/mail/suggest/stream                         |
-| Summarize attachments (async) | AI             | POST   | /ai/attachments/summarize                       |
-| List Gmail threads            | Gmail          | GET    | /mail/threads                                   |
-| Get Gmail thread              | Gmail          | GET    | /mail/threads/{thread_id}                       |
-| Send email (via Gmail)        | Gmail          | POST   | /mail/send                                      |
-| Generate reply options (SSE)  | AI             | POST   | /ai/mail/reply/stream                           |
-| List emails                   | Mail           | GET    | /mail/emails                                    |
-| Get email detail              | Mail           | GET    | /mail/emails/{message_id}                       |
-| Mark email read/unread        | Mail           | PATCH  | /mail/emails/{message_id}/read                  |
-| Send email                    | Mail           | POST   | /mail/emails/send                               |
-| Test mail                     | Mail           | GET    | /mail/test                                      |
-| List prompt options           | Prompt Options | GET    | /contact/prompt-options                         |
-| Create prompt option          | Prompt Options | POST   | /contact/prompt-options                         |
-| Get prompt option             | Prompt Options | GET    | /contact/prompt-options/{id}                    |
-| Update prompt option          | Prompt Options | PATCH  | /contact/prompt-options/{id}                    |
-| Delete prompt option          | Prompt Options | DELETE | /contact/prompt-options/{id}                    |
-| Get contact context           | Contacts       | GET    | /contact/{contact_id}/context                   |
-| Update contact context        | Contacts       | PATCH  | /contact/{contact_id}/context                   |
-| Delete contact context        | Contacts       | DELETE | /contact/{contact_id}/context                   |
-| List contact groups           | Groups         | GET    | /contact/groups                                 |
-| Create contact group          | Groups         | POST   | /contact/groups                                 |
-| Get contact group             | Groups         | GET    | /contact/groups/{id}                            |
-| Update contact group          | Groups         | PATCH  | /contact/groups/{id}                            |
-| Delete contact group          | Groups         | DELETE | /contact/groups/{id}                            |
+| Name                               | Domain          | Method | URL                                                    |
+| ---------------------------------- | --------------- | ------ | ------------------------------------------------------ |
+| Obtain JWT Token                   | User            | POST   | /user/google/callback/                                 |
+| Reissue JWT Token                  | User            | POST   | /user/refresh/                                         |
+| Logout                             | User            | POST   | /user/logout/                                          |
+| Me (profile)                       | User            | GET    | /user/me/profile/                                      |
+| Update profile                     | User            | PATCH  | /user/me/profile/                                      |
+| List contacts                      | Contact         | GET    | /contact/                                              |
+| Create contact                     | Contact         | POST   | /contact/                                              |
+| Get contact                        | Contact         | GET    | /contact/{contact_id}/                                 |
+| Update contact                     | Contact         | PATCH  | /contact/{contact_id}/                                 |
+| Delete contact                     | Contact         | DELETE | /contact/{contact_id}/                                 |
+| Get contact context                | Contact         | GET    | /contact/{contact_id}/context/                         |
+| Replace contact context            | Contact         | PUT    | /contact/{contact_id}/context/                         |
+| Update contact context             | Contact         | PATCH  | /contact/{contact_id}/context/                         |
+| Delete contact context             | Contact         | DELETE | /contact/{contact_id}/context/                         |
+| List groups                        | Group           | GET    | /contact/groups/                                       |
+| Create group                       | Group           | POST   | /contact/groups/                                       |
+| Get group                          | Group           | GET    | /contact/groups/{group_id}/                            |
+| Update group                       | Group           | PATCH  | /contact/groups/{group_id}/                            |
+| Delete group                       | Group           | DELETE | /contact/groups/{group_id}/                            |
+| List prompt options                | Prompt Options  | GET    | /contact/prompt-options/                               |
+| Create prompt option               | Prompt Options  | POST   | /contact/prompt-options/                               |
+| Get prompt option                  | Prompt Options  | GET    | /contact/prompt-options/{id}/                          |
+| Update prompt option               | Prompt Options  | PATCH  | /contact/prompt-options/{id}/                          |
+| Delete prompt option               | Prompt Options  | DELETE | /contact/prompt-options/{id}/                          |
+| List templates                     | Templates       | GET    | /contact/templates/                                    |
+| Create template                    | Templates       | POST   | /contact/templates/                                    |
+| Get template                       | Templates       | GET    | /contact/templates/{template_id}/                      |
+| Update template                    | Templates       | PATCH  | /contact/templates/{template_id}/                      |
+| Delete template                    | Templates       | DELETE | /contact/templates/{template_id}/                      |
+| Generate draft (SSE)               | AI              | POST   | /ai/mail/generate/stream/                              |
+| Generate draft with plan (SSE)     | AI              | POST   | /ai/mail/generate-with-plan/stream/                    |
+| Generate reply options (SSE)       | AI              | POST   | /ai/mail/reply/stream/                                 |
+| Preview prompt for recipients      | AI              | POST   | /ai/mail/prompts/preview/                              |
+| Analyze Gmail attachment           | AI              | POST   | /ai/mail/attachments/analyze/                          |
+| Analyze uploaded file              | AI              | POST   | /ai/mail/attachments/analyze-upload/                   |
+| List emails                        | Mail            | GET    | /mail/emails/                                          |
+| Get email detail                   | Mail            | GET    | /mail/emails/{message_id}/                             |
+| Mark email read/unread             | Mail            | PATCH  | /mail/emails/{message_id}/read/                        |
+| Send email                         | Mail            | POST   | /mail/emails/send/                                     |
+| Download email attachment          | Mail            | GET    | /mail/emails/{message_id}/attachments/{attachment_id}/ |
+| Test mail (DEV only)               | Mail            | GET    | /mail/test/                                            |
 
+---
 
 Conventions
 
-- Auth: Bearer access token (issued after Google OAuth callback).
-- Content-Type: application/json (SSE endpoints send text/event-stream).
-- Pagination: cursor based with params limit, cursor. Response includes next_cursor when available.
-- Error schema (all endpoints):
+- Base path: `/api/`
+- Auth: Bearer access token (JWT) issued by Google OAuth callback.
+- Content-Type: `application/json` (`text/event-stream` for SSE, binary for attachment download).
+- Error schema:
     
     { "error_code": "STRING", "message": "Human readable", "details": {...} }
     
@@ -139,92 +132,18 @@ Conventions
 
 **POST /user/google/callback/**
 
-**Request**
+Request
 
 ```json
-{
-	"auth_code": "string"
-}
+{ "auth_code": "string" }
 ```
 
-**Response 200 OK**
-
-- App login successful
+Response 200
 
 ```json
 {
-	"user": {
-		"id": "string",
-		"email": "string",
-		"name": "string"
-	}
-	"jwt": {
-		"access": "string",
-		"refresh": "string"
-	}
-}
-```
-
-**Response 400 Bad reqeust**
-
-- Missing auth_code in request body
-
-```json
-{
-	"detail": "Authorization code is required."
-}
-```
-
-- Server received a token response from Google, but it contained an error
-
-```json
-{
-	"access_token": "string",
-	"refresh_token": "string"
-}
-```
-
-- Server received a response from Google’s userinfo endpoint, but it contained an error
-
-```json
-{
-	"detail": "Email not provided by Google."
-}
-```
-
-**Response 502 Bad Gateway**
-
-- Server failed to obtain a token from Google
-
-```json
-{
-	"detail": "Failed to get token from Google: ..."
-}
-```
-
-- Server failed to obtain user information from Google
-
-```json
-{
-	"detail": "Failed to get user info from Google: ..."
-}
-```
-
-**Response 500 Internal Server Error**
-
-- Server failed to encrypt the Google token
-
-```json
-{
-	"detail": "Failed to encrypt tokens: ..."
-}
-```
-
-- Failed to save user information to the database
-
-```json
-{
-	"detail": "Failed to save Google account: ..."
+  "user": { "id": "string", "email": "string", "name": "string" },
+  "jwt": { "access": "string", "refresh": "string" }
 }
 ```
 
@@ -232,295 +151,213 @@ Conventions
 
 **POST /user/refresh/**
 
-**Request**
+Request
 
 ```json
-{
-	"refresh": "string"
-}
+{ "refresh": "string" }
 ```
 
-**Response 200 OK**
+Response 200
 
 ```json
-{
-  "access": "string"
-}
-
-```
-
-Response 401 Unauthorized
-
-```json
-{
-	"detail": "Token is invalid or expired",
-	"code": "token_not_valid"
-}
+{ "access": "string" }
 ```
 
 ### 1-3. Logout
 
 **POST /user/logout/**
 
-**Request**
+Request
 
 ```json
 { "refresh_token": "string" }
 ```
 
-**Response 200 OK**
+Response 200
 
 ```json
 { "detail": "Successfully logged out" }
 ```
 
+### 1-4. Me (profile)
+
+**GET /user/me/profile/**
+
+Response 200
+
+```json
+{
+  "display_name": "Alice",
+  "info": "Team lead, reachable at 010-0000-0000",
+  "created_at": "2025-01-01T12:00:00Z",
+  "updated_at": "2025-01-10T09:00:00Z"
+}
+```
+
+Update profile
+
+- **PATCH /user/me/profile/** (or PUT)
+
+```json
+{ "display_name": "Alice K.", "info": "Updated bio" }
+```
+
 ---
 
-### 1-4. Me
+### 2) Contacts
 
-GET /user/me
+### 2-1. Contacts
 
-Response 200
+- **GET /contact/** — list contacts. Optional query `group={group_id}` to filter.
 
-```json
-{
-  "id": "string",
-  "email": "string",
-  "name": "string"
-}
-
-```
-
-### 3) Contacts
-
-### 3-1. List contacts
-
-GET /contacts?limit=50&cursor=abc
-
-Response 200
+Response 200 (example)
 
 ```json
-{
-  "items": [
-    {
-      "id": "string",
-      "name": "string",
-      "email": "string",
-      "relationship_tag": "manager",
-      "relationship_notes": "lab TA"
-    }
-  ],
-  "next_cursor": "string or null"
-}
-
+[
+  {
+    "id": 31,
+    "group": {
+      "id": 12,
+      "name": "Clients",
+      "description": "Important customers",
+      "background_color": "#FFEEDD",
+      "emoji": "💼",
+      "options": [ { "id": 1, "key": "tone", "name": "Polite", "prompt": "...", "created_at": "...", "updated_at": "..." } ],
+      "created_at": "2025-01-20T10:00:00Z",
+      "updated_at": "2025-01-20T10:00:00Z"
+    },
+    "name": "Jane Doe",
+    "email": "jane@example.com",
+    "context": {
+      "id": 5,
+      "sender_role": "Account Manager",
+      "recipient_role": "Director",
+      "relationship_details": "Met at conference",
+      "personal_prompt": "Prefers concise updates",
+      "language_preference": "en",
+      "created_at": "2025-01-21T09:00:00Z",
+      "updated_at": "2025-01-21T09:00:00Z"
+    },
+    "created_at": "2025-01-21T08:00:00Z",
+    "updated_at": "2025-01-21T09:00:00Z"
+  }
+]
 ```
 
-### 3-2. Create contact
-
-POST /contacts
-
-Request
+- **POST /contact/**
 
 ```json
 {
   "name": "Prof. Kim",
   "email": "kim@example.edu",
-  "relationship_tag": "professor",
-  "relationship_notes": "CS101"
+  "group_id": 12,
+  "context": {
+    "sender_role": "Student",
+    "recipient_role": "Professor",
+    "relationship_details": "CS101 spring 2025",
+    "personal_prompt": "Formal tone, prefers morning emails",
+    "language_preference": "ko"
+  }
 }
-
 ```
 
-Response 201 – created contact
+- **GET /contact/{contact_id}/**
+- **PATCH /contact/{contact_id}/**
+- **DELETE /contact/{contact_id}/**
 
-### 3-3. Get/Update/Delete
+Notes:
 
-GET /contacts/{contact_id}
+- Email is unique per user; attempting to create duplicates returns validation error.
+- Updating `context` inside contact update replaces/creates it; sending `"context": null` leaves it unchanged.
 
-PATCH /contacts/{contact_id}
+### 2-2. Contact context (per contact)
 
-```json
-{ "name": "string?", "relationship_tag": "string?", "relationship_notes": "string?" }
+**GET /contact/{contact_id}/context/**  
+**PUT/PATCH /contact/{contact_id}/context/**  
+**DELETE /contact/{contact_id}/context/**
 
-```
+Payload shape matches the `context` object above.
 
-DELETE /contacts/{contact_id}
+---
 
-### 4) Groups and Policies
+### 3) Groups
 
-### 4-1. List groups
+- **GET /contact/groups/** — list groups for the current user (with prompt options and contacts).
+- **POST /contact/groups/** — create group. Optional `option_ids` to attach prompt options.
 
-GET /groups
-
-Response 200
+Request (create)
 
 ```json
 {
-  "items": [
-    { "id": "g1", "name": "Clients" }
-  ]
+  "name": "Clients",
+  "description": "Important customers",
+  "background_color": "#FFEEDD",
+  "emoji": "💼",
+  "option_ids": [1, 3]
 }
-
 ```
 
-### 4-2. Create/Update/Delete group
-
-POST /groups
-
-```json
-{ "name": "Managers" }
-
-```
-
-PATCH /groups/{group_id}
-
-```json
-{ "name": "Managers (2025)" }
-
-```
-
-DELETE /groups/{group_id}
-
-### 4-3. Group policy (group-level defaults)
-
-GET /groups/{group_id}/policy
-
-Response 200
+Response 201 (example)
 
 ```json
 {
-  "group_id":"g1",
-  "tone":"Formal",
-  "signature":"Best regards,\nAlice",
-  "system_prompt":"You are a concise and polite assistant.",
-  "context_prompt":"... (대화/배경 컨텍스트)",
-  "format_prompt":"... (형식 지시)",
-  "style_prompt":"... (문체 지시)",
-  "version":3
+  "id": 12,
+  "name": "Clients",
+  "description": "Important customers",
+  "background_color": "#FFEEDD",
+  "emoji": "💼",
+  "options": [
+    { "id": 1, "key": "tone", "name": "Polite", "prompt": "...", "created_at": "...", "updated_at": "..." }
+  ],
+  "contacts": [],
+  "created_at": "2025-01-20T10:00:00Z",
+  "updated_at": "2025-01-20T10:00:00Z"
 }
-
 ```
 
-PATCH /groups/{group_id}/policy
+- **GET /contact/groups/{group_id}/**
+- **PATCH /contact/groups/{group_id}/**
+- **DELETE /contact/groups/{group_id}/**
+
+`option_ids` replaces the prompt-option set when provided. System prompt options (created_by = null) can be referenced but not modified via this API.
+
+---
+
+### 4) Prompt Options
+
+- **GET /contact/prompt-options/** — returns system seed options (created_by = null) plus the user’s own.
+- **POST /contact/prompt-options/**
 
 ```json
-{
-  "tone":"Polite",
-  "signature":"Sincerely,\nAlice",
-  "system_prompt":"Keep it brief...",
-  "context_prompt":"...",
-  "format_prompt":"...",
-  "style_prompt":"..."
-}
-
+{ "key": "tone", "name": "Friendly", "prompt": "Be friendly but concise." }
 ```
 
-- On update: increments version (for cache invalidation).
+- **GET/PATCH/DELETE /contact/prompt-options/{id}/**
 
-### 4-4. Group members
+System-defined options cannot be updated or deleted; attempting to do so returns 403.
 
-GET /groups/{group_id}/members
-
-```json
-{ "items": [ { "contact_id": "c1", "name": "Jane", "email": "j@x.com" } ] }
-
-```
-
-PUT /groups/{group_id}/members
-
-```json
-{ "contact_ids": ["c1","c2","c3"] }
-
-```
-
-- Replaces membership.
-
-### 4-5. Per-contact override (within group)
-
-GET /groups/{group_id}/contacts/{contact_id}/policy
-
-Response 200
-
-```json
-{
-  "contact_id":"c1",
-  "tone_override":"Casual",
-  "signature_override":null,
-  "system_prompt_override":null,
-  "context_prompt_override":null,
-  "format_prompt_override":null,
-  "style_prompt_override":null,
-  "version":1
-}
-
-```
-
-PATCH /groups/{group_id}/contacts/{contact_id}/policy
-
-```json
-{
-  "tone_override":"Casual",
-  "signature_override":"Cheers,\nAlice",
-  "system_prompt_override":"Friendly tone; keep sentences short.",
-  "context_prompt_override":null,
-  "format_prompt_override":null,
-  "style_prompt_override":null
-}
-
-```
-
-- Null clears a field (falls back to group policy).
+---
 
 ### 5) Templates
 
-### 5-1. List templates
-
-GET /templates?group_id=g1
-
-Response 200
+- **GET /contact/templates/**
+- **POST /contact/templates/**
 
 ```json
-{
-  "items": [
-    { "id": "t1", "name": "Weekly Report", "group_id": "g1", "updated_at": "2025-09-26T10:00:00Z" }
-  ]
-}
-
+{ "name": "Weekly Report", "content": "Subject: Weekly report\n\nHi {{name}}, ..." }
 ```
 
-### 5-2. Create/Update/Delete
+- **GET/PATCH/DELETE /contact/templates/{template_id}/**
 
-POST /templates
+Response items include `id`, `name`, `content`, `created_at`, `updated_at`.
 
-```json
-{
-  "name": "Weekly Report",
-  "group_id": "g1",
-  "content": "Subject: Weekly Report\n\nDear {{recipient_name}},\n..."
-}
+---
 
-```
-
-PATCH /templates/{template_id}
-
-```json
-{ "name": "Weekly Status", "content": "..." }
-
-```
-
-DELETE /templates/{template_id}
-
-### 5-3. Get template
-
-GET /templates/{template_id}
-
-Response 200 – template detail
-
-### 6) AI (Drafts and Suggestions)
+### 6) AI (Mail & Attachments)
 
 ### 6-1. Generate draft (SSE)
 
-POST /ai/mail/generate/stream/
+**POST /ai/mail/generate/stream/**
 
 Request
 
@@ -528,340 +365,180 @@ Request
 {
   "subject": "Project Kickoff Meeting",
   "body": "",
-  "relationship": "Client",
-  "situational_prompt": "Scheduling a kickoff meeting next week",
-  "style_prompt": "Professional, friendly, concise",
-  "format_prompt": "Greeting, body, closing",
-  "language": "English"
+  "to_emails": ["client@example.com"]
 }
-
 ```
 
-SSE stream data (examples)
+SSE events:
 
-```
-event: ready
-data: {"ts":1730456789000}
+- ready → subject → body.delta (seq 0…) → ping (heartbeat) → done
+- On error: error → done
 
-event: subject
-data: {"title":"Project Kickoff Meeting","text":"Project Kickoff Meeting\n\n"}
+### 6-2. Generate draft with plan (SSE)
 
-event: body.delta
-data: {"seq":0,"text":"Hello {{RECIPIENT_NAME}}, "}
+**POST /ai/mail/generate-with-plan/stream/**
 
-event: body.delta
-data: {"seq":1,"text":"I hope you're doing well. We'd like to schedule a 45-minute kickoff meeting next week to align on scope, timeline, and deliverables. "}
+Same payload as above. Event order: ready → plan.start → plan.delta × N → plan.done → subject → body.start → body.delta × N → body.done → (optional) patched → done.
 
-event: body.delta
-data: {"seq":2,"text":"Please let me know your availability on Tue–Thu (10:00–16:00). If those times don’t work, feel free to propose a few windows that do, and we will accommodate. "}
+### 6-3. Generate reply options (SSE)
 
-event: body.delta
-data: {"seq":3,"text":"Looking forward to working together.\n\nBest regards,\n{{SENDER_NAME}}\n{{SENDER_TITLE}}\n{{CONTACT_EMAIL}} "}
-
-event: done
-data: {"reason":"stop","draft_log_id":"d123"}
-
-```
-
-### 6-2. Realtime suggestion (SSE)
-
-POST /ai/mail/suggest/stream/
-
-Request
+**POST /ai/mail/reply/stream/**
 
 ```json
-{
-  "group_id": 11,
-  "recipient_id": 101,
-  "context_tail": "Could we",
-  "language": "English",
-  "tone": "Polite",
-  "situational_prompt": "Follow-up after an interview",
-  "style_prompt": "Professional and appreciative",
-  "format_prompt": "Single-line completion",
-  "max_tokens": 32
-}
-
+{ "subject": "Re: Scheduling", "body": "Previous message body...", "to_email": "client@example.com" }
 ```
 
-**SSE stream (example)**
+Event order: ready → options (titles/types) → option.delta × N → option.done per option → ping → done. On error: option.error / done.
 
-```
-event: ready
-data: {"ts":1730456799000}
+### 6-4. Preview prompt for recipients
 
-event: suggestion.delta
-data: {"seq":0,"text":" schedule a brief call next week to discuss feedback and potential next steps?"}
+**POST /ai/mail/prompts/preview/**
 
-event: done
-data: {"reason":"stop"}
+```json
+{ "to": ["a@example.com", "b@example.com"] }
 ```
 
-### 6-3. Summarize attachments (async)
+Response 200
 
-POST /ai/attachments/summarize
+```json
+{ "preview_text": "..." }
+```
 
-Request
+### 6-5. Analyze Gmail attachment
+
+**POST /ai/mail/attachments/analyze/**
 
 ```json
 {
   "message_id": "gmail-message-456",
-  "mime": "application/pdf",
-  "filename": "contract.pdf"
+  "attachment_id": "att-123",
+  "filename": "contract.pdf",
+  "mime_type": "application/pdf"
 }
-
 ```
 
-Response 202
-
-```json
-{ "task_id": "job-789", "status": "queued" }
-
-```
-
-### 6-4. Generate reply options (SSE)
-
-POST /ai/mail/reply/stream/
-
-Request
+Response 200
 
 ```json
 {
-  "message_id": "m123",
-  "context": "Client asked for deadline update",
-  "tone": "Polite",
-  "language": "English"
+  "summary": "...",
+  "insights": "...",
+  "mail_guide": "..."
 }
 ```
 
-**SSE stream (example)**
+### 6-6. Analyze uploaded file
 
-```
-event: ready
-data: {"ts":1730523001000}
+**POST /ai/mail/attachments/analyze-upload/**
 
-event: reply_option.delta
-data: {"seq":0,"text":"Thank you for your update — I’ll review the revised schedule and get back to you shortly."}
+Content-Type: `multipart/form-data`
 
-event: done
-data: {"reason":"stop"}
-```
+Fields: `file` (max 10 MB). Supported extensions: pdf, txt, csv, xlsx, xls, docx.
 
-- Worker extracts text and stores a short summary for retrieval.
+Response shape matches the Gmail attachment analysis above.
 
 ---
 
-### 7) Mail
+### 7) Mail (Gmail)
 
-### 7-1. List threads
+### 7-1. List emails
 
-GET /mail/threads?limit=20&cursor=abc
+**GET /mail/emails/**
 
-Response 200
+Query params:
 
-```json
-{
-  "items": [
-    {
-      "thread_id": "t123",
-      "snippet": "Re: Timeline update",
-      "updated_at": "2025-09-26T05:20:00Z"
-    }
-  ],
-  "next_cursor": "def"
-}
-
-```
-
-### 7-2. Get thread
-
-GET /mail/threads/{thread_id}
+- `max_results` (1–100, default 20)
+- `page_token` (for pagination)
+- `labels` (comma separated, default `"INBOX"`)
+- `since_date` (ISO8601; if provided, returns only newer messages without paging token)
 
 Response 200
 
 ```json
 {
-  "thread_id": "t123",
   "messages": [
     {
-      "message_id": "m1",
-      "from": "kim@example.edu",
-      "to": ["you@xend.app"],
+      "id": "18c9d...",
+      "thread_id": "184a4...",
       "subject": "Timeline update",
-      "body_preview": "Hi...",
-      "has_attachments": true
+      "from_email": "kim@example.com",
+      "to_email": "you@example.com",
+      "snippet": "Re: ...",
+      "date": "2025-09-26T05:20:00Z",
+      "date_raw": "Fri, 26 Sep 2025 05:20:00 +0000",
+      "body": "<p>...</p>",
+      "is_unread": true,
+      "label_ids": ["INBOX", "UNREAD"],
+      "attachments": [
+        { "attachment_id": "att-1", "filename": "spec.pdf", "mime_type": "application/pdf", "size": 10240 }
+      ]
     }
-  ]
+  ],
+  "next_page_token": "next-token-or-empty",
+  "result_size_estimate": 123
 }
 ```
 
-### 7-3. Send email
+### 7-2. Get email detail
 
-POST /mail/send
+**GET /mail/emails/{message_id}/**
 
-Request
+Response matches a single message entry (fields from the list response).
+
+### 7-3. Mark email read/unread
+
+**PATCH /mail/emails/{message_id}/read/**
 
 ```json
-{
-  "subject": "Meeting request",
-  "body": "Dear Prof. Kim,...",
-  "to": ["kim@example.edu"],
-  "cc": [],
-  "attachments": []  
-}
-
+{ "is_read": true }
 ```
 
 Response 200
 
 ```json
-{ "message_id": "gmail-message-999", "thread_id": "t123" }
+{ "id": "18c9d...", "labelIds": ["INBOX", "UNREAD"] }
 ```
 
 ### 7-4. Send email
 
-POST /mail/emails/send
+**POST /mail/emails/send/**
 
-Request
+Content-Type: `application/json` or `multipart/form-data` (file uploads in `attachments`).
 
 ```json
 {
-  "subject": "Follow-up",
-  "body": "Hi, just checking in...",
-  "to": ["client@example.com"],
+  "to": ["kim@example.edu"],
   "cc": [],
-  "attachments": []
-}
-```
-
-Response 200
-
-```json
-{ "message_id": "m999" }
-```
-
-### 7-5. Test mail
-
-GET /mail/test
-
-Response 200
-
-```json
-{ "status": "ok" }
-```
-
-### 8-1. List prompt options
-
-GET /contact/prompt-options
-
-Response 200
-
-```json
-{
-  "items": [
-    {
-      "id": 1,
-      "name": "Polite",
-      "tone": "Polite",
-      "system_prompt": "You are a helpful assistant."
-    }
-  ]
-}
-```
-
-### 8-2. Create prompt option
-
-POST /contact/prompt-options
-
-Request
-```json
-{
-  "name": "Friendly",
-  "tone": "Casual",
-  "system_prompt": "Be friendly but concise."
+  "bcc": [],
+  "subject": "Meeting request",
+  "body": "<p>Dear Prof. Kim,...</p>",
+  "is_html": true
 }
 ```
 
 Response 201
 
 ```json
-{
-  "id": 2,
-  "name": "Friendly",
-  "tone": "Casual"
-}
-```
-### 8-3. Get / Update / Delete prompt option
-
-GET /contact/prompt-options/{id}
-PATCH /contact/prompt-options/{id}
-DELETE /contact/prompt-options/{id}
-
-Request (PATCH)
-
-```json
-{ "tone": "Formal" }
+{ "id": "gmail-message-999", "threadId": "t123", "labelIds": ["SENT"] }
 ```
 
-Response 200
-```json
-{
-  "id": 2,
-  "name": "Friendly",
-  "tone": "Formal"
-}
-```
-### 9-1. Get contact context
+### 7-5. Download email attachment
 
-GET /contact/{contact_id}/context
+**GET /mail/emails/{message_id}/attachments/{attachment_id}/**
 
-Response 200
-```json
-{
-  "contact_id": "c101",
-  "recent_topics": [
-    "Project feedback",
-    "Budget review"
-  ],
-  "notes": "Prefers concise messages"
-}
-```
+Query params:
 
-### 9-2. Update contact context
+- `filename` (optional; download file name)
+- `mime_type` (required; e.g., `application/pdf`)
 
-PATCH /contact/{contact_id}/context
+Returns binary file with `Content-Disposition` set for download.
 
-Request
-```json
-{ "notes": "Updated after last meeting" }
-```
+### 7-6. Test mail (development only)
 
-Response 200
-```json
-{
-  "contact_id": "c101",
-  "notes": "Updated after last meeting"
-}
-```
+**GET /mail/test?email=test@example.com**
 
-### 10-1. List groups
+Only available in DEBUG mode; checks Gmail connectivity for the specified user email.
 
-GET /contact/groups
-
-Response 200
-```json
-{
-  "items": [
-    { "id": 1, "name": "VIP Clients" }
-  ]
-}
-```
-### 10-2. Create / Update / Delete group
-
-POST /contact/groups
-```json
-{ "name": "New Clients" }
-```
 
 # 3. Testing Plan
 
@@ -1286,20 +963,97 @@ def test_contact_with_group():
 
 ## 3.2 Test Coverage Summary
 
-**Current Status (as of Iteration 3 planning)**
+### Current Status (as of Iteration 4)
 
-| Component | Unit Tests | Integration Tests | Coverage Target |
-|-----------|------------|-------------------|-----------------|
-| Frontend ViewModel | ✅ Complete | ✅ Complete | 85%+ |
-| Frontend Repository | ✅ Complete | ✅ Complete | 80%+ |
-| Frontend Network | ✅ Complete | ✅ Complete | 85%+ |
-| Frontend UI | ⚠️ Partial | ✅ Complete | 70%+ |
-| Backend Auth | ✅ Complete | ✅ Complete | 90%+ |
-| Backend AI/SSE | ✅ Complete | ✅ Complete | 85%+ |
-| Backend Contacts | ✅ Complete | ✅ Complete | 80%+ |
-| Backend Mail | ✅ Complete | ⚠️ Partial | 80%+ |
+**Frontend Coverage(JaCoCo)**
 
-**Legend**: ✅ Complete | ⚠️ Partial | ❌ Not Started
+**Backend Test Coverage**
+
+| Name                                                                                            |    Stmts |    Miss |   Cover |
+| ----------------------------------------------------------------------------------------------- | -------: | ------: | ------: |
+| apps/**init**.py                                                                                |        0 |       0 |    100% |
+| apps/ai/**init**.py                                                                             |        0 |       0 |    100% |
+| apps/ai/apps.py                                                                                 |        4 |       0 |    100% |
+| apps/ai/constants.py                                                                            |        2 |       0 |    100% |
+| apps/ai/migrations/0001_initial.py                                                              |        8 |       0 |    100% |
+| apps/ai/migrations/0002_remove_contactanalysisresult_figurative_usage_and_more.py               |        4 |       0 |    100% |
+| apps/ai/migrations/**init**.py                                                                  |        0 |       0 |    100% |
+| apps/ai/models.py                                                                               |       28 |       0 |    100% |
+| apps/ai/serializers.py                                                                          |       32 |       7 |     78% |
+| apps/ai/services/**init**.py                                                                    |        0 |       0 |    100% |
+| apps/ai/services/analysis.py                                                                    |        9 |       5 |     44% |
+| apps/ai/services/attachment_analysis.py                                                         |       42 |      34 |     19% |
+| apps/ai/services/chains.py                                                                      |       31 |       0 |    100% |
+| apps/ai/services/graph.py                                                                       |       49 |      28 |     43% |
+| apps/ai/services/mail_generation.py                                                             |      128 |      94 |     27% |
+| apps/ai/services/models.py                                                                      |       42 |       0 |    100% |
+| apps/ai/services/pii_masker.py                                                                  |      169 |      37 |     78% |
+| apps/ai/services/prompt_preview.py                                                              |       10 |       7 |     30% |
+| apps/ai/services/prompts.py                                                                     |       20 |       0 |    100% |
+| apps/ai/services/reply.py                                                                       |       70 |       7 |     90% |
+| apps/ai/services/utils.py                                                                       |      137 |      44 |     68% |
+| apps/ai/tasks.py                                                                                |       87 |      68 |     22% |
+| apps/ai/tests.py                                                                                |      617 |       5 |     99% |
+| apps/ai/urls.py                                                                                 |        3 |       0 |    100% |
+| apps/ai/views.py                                                                                |       82 |      28 |     66% |
+| apps/contact/**init**.py                                                                        |        0 |       0 |    100% |
+| apps/contact/admin.py                                                                           |        0 |       0 |    100% |
+| apps/contact/apps.py                                                                            |        4 |       0 |    100% |
+| apps/contact/migrations/0001_initial.py                                                         |        7 |       0 |    100% |
+| apps/contact/migrations/0002_alter_promptoption_key.py                                          |        4 |       0 |    100% |
+| apps/contact/migrations/0003_group_options_delete_groupoptionmap.py                             |        4 |       0 |    100% |
+| apps/contact/migrations/0004_rename_relationship_role_contactcontext_recipient_role_and_more.py |        4 |       0 |    100% |
+| apps/contact/migrations/0005_alter_contact_group_alter_contact_user_and_more.py                 |        6 |       0 |    100% |
+| apps/contact/migrations/0006_group_background_color_group_emoji.py                              |        5 |       0 |    100% |
+| apps/contact/migrations/**init**.py                                                             |        0 |       0 |    100% |
+| apps/contact/models.py                                                                          |       58 |       5 |     91% |
+| apps/contact/serializers.py                                                                     |      139 |      67 |     52% |
+| apps/contact/tests.py                                                                           |      222 |       0 |    100% |
+| apps/contact/urls.py                                                                            |        3 |       0 |    100% |
+| apps/contact/views.py                                                                           |       75 |       0 |    100% |
+| apps/core/**init**.py                                                                           |        0 |       0 |    100% |
+| apps/core/mixins.py                                                                             |       12 |       1 |     92% |
+| apps/core/models.py                                                                             |        6 |       0 |    100% |
+| apps/core/utils/**init**.py                                                                     |        0 |       0 |    100% |
+| apps/core/utils/docs.py                                                                         |        8 |       0 |    100% |
+| apps/mail/**init**.py                                                                           |        0 |       0 |    100% |
+| apps/mail/admin.py                                                                              |        0 |       0 |    100% |
+| apps/mail/apps.py                                                                               |        4 |       0 |    100% |
+| apps/mail/migrations/0001_initial.py                                                            |        6 |       0 |    100% |
+| apps/mail/migrations/0002_email_is_unread.py                                                    |        4 |       0 |    100% |
+| apps/mail/migrations/0003_sentmail_delete_email_and_more.py                                     |        6 |       0 |    100% |
+| apps/mail/migrations/0004_attachmentanalysis.py                                                 |        6 |       0 |    100% |
+| apps/mail/migrations/**init**.py                                                                |        0 |       0 |    100% |
+| apps/mail/models.py                                                                             |       43 |       5 |     88% |
+| apps/mail/serializers.py                                                                        |       76 |      17 |     78% |
+| apps/mail/services.py                                                                           |      232 |     136 |     41% |
+| apps/mail/tests.py                                                                              |      336 |       0 |    100% |
+| apps/mail/urls.py                                                                               |        6 |       1 |     83% |
+| apps/mail/utils.py                                                                              |       27 |      21 |     22% |
+| apps/mail/views.py                                                                              |      199 |      69 |     65% |
+| apps/urls.py                                                                                    |        7 |       0 |    100% |
+| apps/user/**init**.py                                                                           |        0 |       0 |    100% |
+| apps/user/admin.py                                                                              |        5 |       0 |    100% |
+| apps/user/apps.py                                                                               |        4 |       0 |    100% |
+| apps/user/migrations/0001_initial.py                                                            |        7 |       0 |    100% |
+| apps/user/migrations/0002_userprofile.py                                                        |        6 |       0 |    100% |
+| apps/user/migrations/**init**.py                                                                |        0 |       0 |    100% |
+| apps/user/models.py                                                                             |       43 |      15 |     65% |
+| apps/user/serializers.py                                                                        |       23 |       0 |    100% |
+| apps/user/services.py                                                                           |       32 |       6 |     81% |
+| apps/user/tests.py                                                                              |      310 |       2 |     99% |
+| apps/user/urls.py                                                                               |        4 |       0 |    100% |
+| apps/user/utils.py                                                                              |       19 |       0 |    100% |
+| apps/user/views.py                                                                              |       82 |       5 |     94% |
+| config/**init**.py                                                                              |        0 |       0 |    100% |
+| config/enums.py                                                                                 |        5 |       0 |    100% |
+| config/settings/**init**.py                                                                     |        0 |       0 |    100% |
+| config/settings/base.py                                                                         |       41 |       0 |    100% |
+| config/settings/local.py                                                                        |        5 |       0 |    100% |
+| config/urls.py                                                                                  |        3 |       0 |    100% |
+| config/utils.py                                                                                 |       25 |       4 |     84% |
+| manage.py                                                                                       |       11 |       2 |     82% |
+| **TOTAL**                                                                                       | **3708** | **720** | **81%** |
 
 **Notes**:
 - JaCoCo coverage reports generated after every test run
@@ -1307,7 +1061,7 @@ def test_contact_with_group():
 - E2E tests validate critical user journeys end-to-end
 - Performance tests (first sentence timing < 3s) included in NFR validation suite
 
-## 3.2 Acceptance Testing (User Stories)
+## 3.3 Acceptance Testing (User Stories)
 
 We will conduct UAT for five fixed stories (unchanged after Iteration 3). Each is written in Given–When–Then.
 
