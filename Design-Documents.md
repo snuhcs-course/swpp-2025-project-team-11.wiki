@@ -54,7 +54,10 @@
 ## 2.2 Class Diagrams and Data Models
 
 ### 2.2.1 Android Class Diagram (high-level)
+<!--
 <img width="1788" alt="mermaid-diagram-2025-10-16-100732" src="https://github.com/user-attachments/assets/55a5f69b-7ce6-4850-a31e-877a1d4066a3" />
+-->
+<img width="2418" height="900" alt="image" src="https://github.com/user-attachments/assets/52e55f10-5aba-486d-b237-0cf4e74e61b6" />
 
 
 
@@ -966,6 +969,8 @@ def test_contact_with_group():
 ### Current Status (as of Iteration 4)
 
 **Frontend Coverage(JaCoCo)**
+
+<img width="2350" height="550" alt="image" src="https://github.com/user-attachments/assets/47d863d2-3996-49a3-8575-a81e0d2b4e7b" />
 
 **Backend Test Coverage**
 
