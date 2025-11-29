@@ -9,6 +9,7 @@
 | 2.0 | 2025-10-16 | Diagram changed |
 | 3.0 | 2025-11-02 | Backend API and Testing changed |
 | 4.0 | 2025-11-16 | Android class diagram, Backend API and Testing updated |
+| 5.0 | 2025-11-29 | Backend ER diagram, High-Level Architecture Diagram updated |
 
 
 # 2. System Design
@@ -17,7 +18,7 @@
 
 ### 2.1.1 High-Level Architecture
 
-<img width="1776"  alt="xend_architecture" src="https://github.com/user-attachments/assets/6989c077-842a-489c-8d8b-a0382c140987" />
+<img width="2118" alt="xend_architecture" src="https://github.com/user-attachments/assets/1055736e-3c73-4436-9a96-bc96b0a75e19" />
 
 
 - **Client (Android App)**
@@ -66,7 +67,7 @@
 
 
 ### 2.2.3 DB Model (ER Diagram)
-<img width="2605" alt="Untitled diagram-2025-10-15-124411" src="https://github.com/user-attachments/assets/4831f000-7bcb-4b23-a638-f183004d7f67" />
+<img width="4375" alt="Untitled diagram-2025-11-29-090120" src="https://github.com/user-attachments/assets/151514fb-2fc7-4d7f-acc8-4b104d5f2fb5" />
 
 
 ## 2.3 Implementation Details
