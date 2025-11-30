@@ -10,6 +10,7 @@
 | 3.0 | 2025-11-02 | Backend API and Testing changed |
 | 4.0 | 2025-11-16 | Android class diagram, Backend API and Testing updated |
 | 5.0 | 2025-11-29 | Backend ER diagram, High-Level Architecture Diagram updated |
+| 6.0 | 2025-11-30 | Backend API docs link, Test Coverage after Iteration 5, User stories for UAT updated |
 
 
 # 2. System Design
@@ -73,476 +74,9 @@
 ## 2.3 Implementation Details
 
 ### 2.3.1 Backend API (Django REST)
+Using Swagger, the backend API request and response structures are automatically updated in the documentation at https://xend1.shop/api/docs/. 
 
-| Name                               | Domain          | Method | URL                                                    |
-| ---------------------------------- | --------------- | ------ | ------------------------------------------------------ |
-| Obtain JWT Token                   | User            | POST   | /user/google/callback/                                 |
-| Reissue JWT Token                  | User            | POST   | /user/refresh/                                         |
-| Logout                             | User            | POST   | /user/logout/                                          |
-| Me (profile)                       | User            | GET    | /user/me/profile/                                      |
-| Update profile                     | User            | PATCH  | /user/me/profile/                                      |
-| List contacts                      | Contact         | GET    | /contact/                                              |
-| Create contact                     | Contact         | POST   | /contact/                                              |
-| Get contact                        | Contact         | GET    | /contact/{contact_id}/                                 |
-| Update contact                     | Contact         | PATCH  | /contact/{contact_id}/                                 |
-| Delete contact                     | Contact         | DELETE | /contact/{contact_id}/                                 |
-| Get contact context                | Contact         | GET    | /contact/{contact_id}/context/                         |
-| Replace contact context            | Contact         | PUT    | /contact/{contact_id}/context/                         |
-| Update contact context             | Contact         | PATCH  | /contact/{contact_id}/context/                         |
-| Delete contact context             | Contact         | DELETE | /contact/{contact_id}/context/                         |
-| List groups                        | Group           | GET    | /contact/groups/                                       |
-| Create group                       | Group           | POST   | /contact/groups/                                       |
-| Get group                          | Group           | GET    | /contact/groups/{group_id}/                            |
-| Update group                       | Group           | PATCH  | /contact/groups/{group_id}/                            |
-| Delete group                       | Group           | DELETE | /contact/groups/{group_id}/                            |
-| List prompt options                | Prompt Options  | GET    | /contact/prompt-options/                               |
-| Create prompt option               | Prompt Options  | POST   | /contact/prompt-options/                               |
-| Get prompt option                  | Prompt Options  | GET    | /contact/prompt-options/{id}/                          |
-| Update prompt option               | Prompt Options  | PATCH  | /contact/prompt-options/{id}/                          |
-| Delete prompt option               | Prompt Options  | DELETE | /contact/prompt-options/{id}/                          |
-| List templates                     | Templates       | GET    | /contact/templates/                                    |
-| Create template                    | Templates       | POST   | /contact/templates/                                    |
-| Get template                       | Templates       | GET    | /contact/templates/{template_id}/                      |
-| Update template                    | Templates       | PATCH  | /contact/templates/{template_id}/                      |
-| Delete template                    | Templates       | DELETE | /contact/templates/{template_id}/                      |
-| Generate draft (SSE)               | AI              | POST   | /ai/mail/generate/stream/                              |
-| Generate draft with plan (SSE)     | AI              | POST   | /ai/mail/generate-with-plan/stream/                    |
-| Generate reply options (SSE)       | AI              | POST   | /ai/mail/reply/stream/                                 |
-| Preview prompt for recipients      | AI              | POST   | /ai/mail/prompts/preview/                              |
-| Analyze Gmail attachment           | AI              | POST   | /ai/mail/attachments/analyze/                          |
-| Analyze uploaded file              | AI              | POST   | /ai/mail/attachments/analyze-upload/                   |
-| List emails                        | Mail            | GET    | /mail/emails/                                          |
-| Get email detail                   | Mail            | GET    | /mail/emails/{message_id}/                             |
-| Mark email read/unread             | Mail            | PATCH  | /mail/emails/{message_id}/read/                        |
-| Send email                         | Mail            | POST   | /mail/emails/send/                                     |
-| Download email attachment          | Mail            | GET    | /mail/emails/{message_id}/attachments/{attachment_id}/ |
-| Test mail (DEV only)               | Mail            | GET    | /mail/test/                                            |
-
----
-
-Conventions
-
-- Base path: `/api/`
-- Auth: Bearer access token (JWT) issued by Google OAuth callback.
-- Content-Type: `application/json` (`text/event-stream` for SSE, binary for attachment download).
-- Error schema:
-    
-    { "error_code": "STRING", "message": "Human readable", "details": {...} }
-    
-
-### 1) User
-
-### 1-1. Obtain JWT Token
-
-**POST /user/google/callback/**
-
-Request
-
-```json
-{ "auth_code": "string" }
-```
-
-Response 200
-
-```json
-{
-  "user": { "id": "string", "email": "string", "name": "string" },
-  "jwt": { "access": "string", "refresh": "string" }
-}
-```
-
-### 1-2. Reissue JWT Token
-
-**POST /user/refresh/**
-
-Request
-
-```json
-{ "refresh": "string" }
-```
-
-Response 200
-
-```json
-{ "access": "string" }
-```
-
-### 1-3. Logout
-
-**POST /user/logout/**
-
-Request
-
-```json
-{ "refresh_token": "string" }
-```
-
-Response 200
-
-```json
-{ "detail": "Successfully logged out" }
-```
-
-### 1-4. Me (profile)
-
-**GET /user/me/profile/**
-
-Response 200
-
-```json
-{
-  "display_name": "Alice",
-  "info": "Team lead, reachable at 010-0000-0000",
-  "created_at": "2025-01-01T12:00:00Z",
-  "updated_at": "2025-01-10T09:00:00Z"
-}
-```
-
-Update profile
-
-- **PATCH /user/me/profile/** (or PUT)
-
-```json
-{ "display_name": "Alice K.", "info": "Updated bio" }
-```
-
----
-
-### 2) Contacts
-
-### 2-1. Contacts
-
-- **GET /contact/** — list contacts. Optional query `group={group_id}` to filter.
-
-Response 200 (example)
-
-```json
-[
-  {
-    "id": 31,
-    "group": {
-      "id": 12,
-      "name": "Clients",
-      "description": "Important customers",
-      "background_color": "#FFEEDD",
-      "emoji": "💼",
-      "options": [ { "id": 1, "key": "tone", "name": "Polite", "prompt": "...", "created_at": "...", "updated_at": "..." } ],
-      "created_at": "2025-01-20T10:00:00Z",
-      "updated_at": "2025-01-20T10:00:00Z"
-    },
-    "name": "Jane Doe",
-    "email": "jane@example.com",
-    "context": {
-      "id": 5,
-      "sender_role": "Account Manager",
-      "recipient_role": "Director",
-      "relationship_details": "Met at conference",
-      "personal_prompt": "Prefers concise updates",
-      "language_preference": "en",
-      "created_at": "2025-01-21T09:00:00Z",
-      "updated_at": "2025-01-21T09:00:00Z"
-    },
-    "created_at": "2025-01-21T08:00:00Z",
-    "updated_at": "2025-01-21T09:00:00Z"
-  }
-]
-```
-
-- **POST /contact/**
-
-```json
-{
-  "name": "Prof. Kim",
-  "email": "kim@example.edu",
-  "group_id": 12,
-  "context": {
-    "sender_role": "Student",
-    "recipient_role": "Professor",
-    "relationship_details": "CS101 spring 2025",
-    "personal_prompt": "Formal tone, prefers morning emails",
-    "language_preference": "ko"
-  }
-}
-```
-
-- **GET /contact/{contact_id}/**
-- **PATCH /contact/{contact_id}/**
-- **DELETE /contact/{contact_id}/**
-
-Notes:
-
-- Email is unique per user; attempting to create duplicates returns validation error.
-- Updating `context` inside contact update replaces/creates it; sending `"context": null` leaves it unchanged.
-
-### 2-2. Contact context (per contact)
-
-**GET /contact/{contact_id}/context/**  
-**PUT/PATCH /contact/{contact_id}/context/**  
-**DELETE /contact/{contact_id}/context/**
-
-Payload shape matches the `context` object above.
-
----
-
-### 3) Groups
-
-- **GET /contact/groups/** — list groups for the current user (with prompt options and contacts).
-- **POST /contact/groups/** — create group. Optional `option_ids` to attach prompt options.
-
-Request (create)
-
-```json
-{
-  "name": "Clients",
-  "description": "Important customers",
-  "background_color": "#FFEEDD",
-  "emoji": "💼",
-  "option_ids": [1, 3]
-}
-```
-
-Response 201 (example)
-
-```json
-{
-  "id": 12,
-  "name": "Clients",
-  "description": "Important customers",
-  "background_color": "#FFEEDD",
-  "emoji": "💼",
-  "options": [
-    { "id": 1, "key": "tone", "name": "Polite", "prompt": "...", "created_at": "...", "updated_at": "..." }
-  ],
-  "contacts": [],
-  "created_at": "2025-01-20T10:00:00Z",
-  "updated_at": "2025-01-20T10:00:00Z"
-}
-```
-
-- **GET /contact/groups/{group_id}/**
-- **PATCH /contact/groups/{group_id}/**
-- **DELETE /contact/groups/{group_id}/**
-
-`option_ids` replaces the prompt-option set when provided. System prompt options (created_by = null) can be referenced but not modified via this API.
-
----
-
-### 4) Prompt Options
-
-- **GET /contact/prompt-options/** — returns system seed options (created_by = null) plus the user’s own.
-- **POST /contact/prompt-options/**
-
-```json
-{ "key": "tone", "name": "Friendly", "prompt": "Be friendly but concise." }
-```
-
-- **GET/PATCH/DELETE /contact/prompt-options/{id}/**
-
-System-defined options cannot be updated or deleted; attempting to do so returns 403.
-
----
-
-### 5) Templates
-
-- **GET /contact/templates/**
-- **POST /contact/templates/**
-
-```json
-{ "name": "Weekly Report", "content": "Subject: Weekly report\n\nHi {{name}}, ..." }
-```
-
-- **GET/PATCH/DELETE /contact/templates/{template_id}/**
-
-Response items include `id`, `name`, `content`, `created_at`, `updated_at`.
-
----
-
-### 6) AI (Mail & Attachments)
-
-### 6-1. Generate draft (SSE)
-
-**POST /ai/mail/generate/stream/**
-
-Request
-
-```json
-{
-  "subject": "Project Kickoff Meeting",
-  "body": "",
-  "to_emails": ["client@example.com"]
-}
-```
-
-SSE events:
-
-- ready → subject → body.delta (seq 0…) → ping (heartbeat) → done
-- On error: error → done
-
-### 6-2. Generate draft with plan (SSE)
-
-**POST /ai/mail/generate-with-plan/stream/**
-
-Same payload as above. Event order: ready → plan.start → plan.delta × N → plan.done → subject → body.start → body.delta × N → body.done → (optional) patched → done.
-
-### 6-3. Generate reply options (SSE)
-
-**POST /ai/mail/reply/stream/**
-
-```json
-{ "subject": "Re: Scheduling", "body": "Previous message body...", "to_email": "client@example.com" }
-```
-
-Event order: ready → options (titles/types) → option.delta × N → option.done per option → ping → done. On error: option.error / done.
-
-### 6-4. Preview prompt for recipients
-
-**POST /ai/mail/prompts/preview/**
-
-```json
-{ "to": ["a@example.com", "b@example.com"] }
-```
-
-Response 200
-
-```json
-{ "preview_text": "..." }
-```
-
-### 6-5. Analyze Gmail attachment
-
-**POST /ai/mail/attachments/analyze/**
-
-```json
-{
-  "message_id": "gmail-message-456",
-  "attachment_id": "att-123",
-  "filename": "contract.pdf",
-  "mime_type": "application/pdf"
-}
-```
-
-Response 200
-
-```json
-{
-  "summary": "...",
-  "insights": "...",
-  "mail_guide": "..."
-}
-```
-
-### 6-6. Analyze uploaded file
-
-**POST /ai/mail/attachments/analyze-upload/**
-
-Content-Type: `multipart/form-data`
-
-Fields: `file` (max 10 MB). Supported extensions: pdf, txt, csv, xlsx, xls, docx.
-
-Response shape matches the Gmail attachment analysis above.
-
----
-
-### 7) Mail (Gmail)
-
-### 7-1. List emails
-
-**GET /mail/emails/**
-
-Query params:
-
-- `max_results` (1–100, default 20)
-- `page_token` (for pagination)
-- `labels` (comma separated, default `"INBOX"`)
-- `since_date` (ISO8601; if provided, returns only newer messages without paging token)
-
-Response 200
-
-```json
-{
-  "messages": [
-    {
-      "id": "18c9d...",
-      "thread_id": "184a4...",
-      "subject": "Timeline update",
-      "from_email": "kim@example.com",
-      "to_email": "you@example.com",
-      "snippet": "Re: ...",
-      "date": "2025-09-26T05:20:00Z",
-      "date_raw": "Fri, 26 Sep 2025 05:20:00 +0000",
-      "body": "<p>...</p>",
-      "is_unread": true,
-      "label_ids": ["INBOX", "UNREAD"],
-      "attachments": [
-        { "attachment_id": "att-1", "filename": "spec.pdf", "mime_type": "application/pdf", "size": 10240 }
-      ]
-    }
-  ],
-  "next_page_token": "next-token-or-empty",
-  "result_size_estimate": 123
-}
-```
-
-### 7-2. Get email detail
-
-**GET /mail/emails/{message_id}/**
-
-Response matches a single message entry (fields from the list response).
-
-### 7-3. Mark email read/unread
-
-**PATCH /mail/emails/{message_id}/read/**
-
-```json
-{ "is_read": true }
-```
-
-Response 200
-
-```json
-{ "id": "18c9d...", "labelIds": ["INBOX", "UNREAD"] }
-```
-
-### 7-4. Send email
-
-**POST /mail/emails/send/**
-
-Content-Type: `application/json` or `multipart/form-data` (file uploads in `attachments`).
-
-```json
-{
-  "to": ["kim@example.edu"],
-  "cc": [],
-  "bcc": [],
-  "subject": "Meeting request",
-  "body": "<p>Dear Prof. Kim,...</p>",
-  "is_html": true
-}
-```
-
-Response 201
-
-```json
-{ "id": "gmail-message-999", "threadId": "t123", "labelIds": ["SENT"] }
-```
-
-### 7-5. Download email attachment
-
-**GET /mail/emails/{message_id}/attachments/{attachment_id}/**
-
-Query params:
-
-- `filename` (optional; download file name)
-- `mime_type` (required; e.g., `application/pdf`)
-
-Returns binary file with `Content-Disposition` set for download.
-
-### 7-6. Test mail (development only)
-
-**GET /mail/test?email=test@example.com**
-
-Only available in DEBUG mode; checks Gmail connectivity for the specified user email.
-
+Please refer to this page for details.
 
 # 3. Testing Plan
 
@@ -555,7 +89,7 @@ Only available in DEBUG mode; checks Gmail connectivity for the specified user e
 - Unit tests with JUnit + MockK + Coroutines Test + Turbine (Flow).
 - UI/Instrumentation with Espresso (and Espresso-Intents where needed).
 - MockWebServer to simulate REST and SSE (chunked/slow/aborted).
-- Coverage collected with JaCoCo; thresholds will be finalized and enforced in CI from Iteration 3.
+- Coverage collected with JaCoCo.
 
 **Project Structure**
 
@@ -773,11 +307,12 @@ Only available in DEBUG mode; checks Gmail connectivity for the specified user e
 
 ### 3.1.2 Backend Testing Plan
 
-**Test Environment**
+## Test Environment
 
-- pytest, pytest-django, pytest-cov
-- Factories: model_bakery or factory_boy; time control with freezegun
-- External calls mocked: Google OAuth/Gmail, PDF summarizer (responses/requests-mock)
+- **Testing Frameworks**: Django Test Framework with coverage  
+- **Factories**: model_bakery or factory_boy  
+- **Time Control**: freezegun  
+- **Mocked External Calls**: Google OAuth / Gmail API, PDF summarizer (responses or requests-mock)
 
 **Project Structure**
 
@@ -922,16 +457,10 @@ class ReplyWithPDFE2ETest(TestCase):
 - **Local**:
   ```bash
   # All tests
-  pytest
+  poetry run coverage run manage.py test
 
-  # Specific module
-  pytest apps/ai/tests.py
-
-  # With coverage
-  pytest --cov=apps --cov-report=html
-
-  # Verbose output
-  pytest -v
+  # Coverage report
+  poetry run coverage report
   ```
 
 - **CI**: GitHub Actions runs `pytest --cov` on every push/PR
@@ -967,7 +496,7 @@ def test_contact_with_group():
 
 ## 3.2 Test Coverage Summary
 
-### Current Status (as of Iteration 4)
+### Current Status (as of Iteration 5)
 
 **Frontend Coverage(JaCoCo)**
 
@@ -1063,30 +592,30 @@ def test_contact_with_group():
 
 **Notes**:
 - JaCoCo coverage reports generated after every test run
-- Coverage thresholds will be strictly enforced in CI from Iteration 3
+- Coverage thresholds have been strictly enforced in CI from Iteration 3
 - E2E tests validate critical user journeys end-to-end
 - Performance tests (first sentence timing < 3s) included in NFR validation suite
 
 ## 3.3 Acceptance Testing (User Stories)
 
-We will conduct UAT for five fixed stories (unchanged after Iteration 3). Each is written in Given–When–Then.
+We will conduct UAT for five fixed stories. Each story was derived from the core functionalities of our application.
 
-1. **Relationship Group & Tone Draft (US#1)**
+1. **Add contacts and groups with customizable prompt options**
     
-    **Given** the user is on Compose with group “Manager” and tone “Polite”, **When** the user taps **Generate**, **Then** the draft reflects a polite tone appropriate for a manager.
+    As a social user, I can save contacts by specifying their relationship with the recipient and assign them to groups, allowing them to set prompt options such as “direct,” “friendly,” and other tone preferences.
     
-2. **Apply Saved Template (US#2)**
+2. **View multiple reply options for a received email and choose one to send**
     
-    **Given** a “Weekly Report” template exists, **When** the user starts a new email and selects that template, **Then** the editor is populated with the template’s structure and fixed sections.
+    As a user who finds writing replies bothersome, I can have the AI generate various reply options (e.g., positive, negative, neutral), and I can select one of them to send as my response.
     
-3. **Auto-Apply Group Rules (US#3)**
+3. **Apply AI suggestions for the next phrase during email writing**
     
-    **Given** the “Clients” group has a default tone and custom signature, **When** composing to that group, **Then** the draft applies the group tone and includes the custom signature.
+    As a user who often gets stuck thinking about what to write next while composing an email, I can receive real-time AI suggestions for the next few words or phrases, and if I like one, I can apply it by simply swiping.
     
-4. **Inline Reply Options (US#4)**
+4. **Just Write down a rough draft and have the AI generate a fully polished, ready-to-send email**
     
-    **Given** a received email is open, **When** the user taps **Reply**, **Then** at least three inline reply options (positive/neutral/firm) are displayed and can be inserted into the editor.
+    As a user who struggles to write formal emails when my thoughts aren’t organized, I can simply type out my rough ideas, and by using the AI Complete button, I can generate and send a fully polished email.
     
-5. **Attachment-Aware Reply (US#5)**
+5. **Get analysis of attachments received from others**
     
-    **Given** the received email includes a PDF contract, **When** the user requests an AI-generated reply, **Then** the suggestion references key points from the contract.
+    As a user who wants to quickly understand the key points of an attachment, I can view AI-generated analysis and summaries of the attached file and easily incorporate those insights into my email.
