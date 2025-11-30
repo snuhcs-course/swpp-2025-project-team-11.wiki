@@ -16,7 +16,7 @@ https://docs.google.com/presentation/d/1Z-p-6bjc6105J7GMmaipXpRtha6z2jcy96ja_KM0
 
 코드 리뷰 AI 선정 (코드 래빗 or 코파일럿 AI)
 
-🆘⚠️Blockers:
+⚠️Blockers:
 
 ## 🧑‍💻맹준호
 
