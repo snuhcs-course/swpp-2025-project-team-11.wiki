@@ -498,9 +498,9 @@ def test_contact_with_group():
 
 ### Current Status (as of Iteration 5)
 
-**Frontend Coverage(JaCoCo)**
+**Frontend  Coverage(JaCoCo)**
+<img width="2188" height="580" alt="image" src="https://github.com/user-attachments/assets/3efde480-e1d9-4bf2-a8ce-9686061c7bef" />
 
-<img width="2350" height="550" alt="image" src="https://github.com/user-attachments/assets/47d863d2-3996-49a3-8575-a81e0d2b4e7b" />
 
 **Backend Test Coverage**
 
