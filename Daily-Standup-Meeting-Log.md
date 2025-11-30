@@ -4567,3 +4567,120 @@ X
 
 ## 회의 내용 요약
 
+# 2025-11-29 (온라인)
+
+## 🧑‍💻김소원
+
+✅Today:
+
+백엔드 ER 다이어그램, 하이레벨 아키텍처 업데이트
+
+🛠️Tomorrow:
+
+UAT 시나리오 작성
+
+⚠️Blockers:
+
+## 🧑‍💻맹준호
+
+✅Today: 
+
+프론트 테스트 코드 작성
+
+🛠️Tomorrow: 
+
+프론트 테스트 코드 작성
+
+⚠️Blockers:
+
+## 🧑‍💻박재완
+
+✅Today:
+
+테스트 버전 앱 구현
+
+🛠️Tomorrow:
+
+UAT Sheet 작성, 테스트 버전 앱 구현
+
+⚠️Blockers: 
+
+## 🧑‍💻우수연 (PM)
+
+✅Today: 
+
+실시간 추천 기능 프롬프트 수정, 백엔드 테스트 코드 추가
+
+🛠️Tomorrow:
+
+iter5 제출물 준비
+
+⚠️Blockers:
+
+## 🧑‍💻이상우
+
+✅Today: 
+
+포스터 준비
+
+🛠️Tomorrow:  
+
+프론트 에러 fix
+
+⚠️Blockers:
+
+## 회의 내용 요약
+
+# 2025-11-30 (온라인)
+
+## 🧑‍💻김소원
+
+✅Today:
+
+UAT 시나리오 작성
+
+🛠️Tomorrow:
+
+⚠️Blockers:
+
+## 🧑‍💻맹준호
+
+✅Today: 
+
+UAT sheet 작성, 프론트 테스트 코드 작성
+
+🛠️Tomorrow: 
+
+⚠️Blockers:
+
+## 🧑‍💻박재완
+
+✅Today:
+
+UAT sheet 작성, 실시간 추천 기능 성능 개선
+
+🛠️Tomorrow:
+
+⚠️Blockers: 
+
+## 🧑‍💻우수연 (PM)
+
+✅Today: 
+
+UAT sheet 작성, iter5 제출물 준비
+
+🛠️Tomorrow:
+
+⚠️Blockers:
+
+## 🧑‍💻이상우
+
+✅Today: 
+
+UAT sheet 작성, 실시간 추천 프론트 로그 에러 fix
+
+🛠️Tomorrow:  
+
+⚠️Blockers:
+
+## 회의 내용 요약
