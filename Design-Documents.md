@@ -19,7 +19,7 @@
 
 ### 2.1.1 High-Level Architecture
 
-<img width="2118" alt="xend_architecture" src="https://github.com/user-attachments/assets/1055736e-3c73-4436-9a96-bc96b0a75e19" />
+<img width="2118" alt="xend_architecture" src="https://github.com/snuhcs-course/swpp-2025-project-team-11/issues/172#issue-3702896396" />
 
 
 - **Client (Android App)**
