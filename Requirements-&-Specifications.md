@@ -47,7 +47,7 @@ As a **user composing an email**, I want to add and manage contacts and groups w
 
 **User Acceptance Criteria #1**
 
-**Scenario: When creating a new email to a manager group member, the system automatically applies the group’s polite tone and custom signature **
+**Scenario: When creating a new email to a manager group member, the system automatically applies the group’s polite tone and custom signature**
 
 - **Given** that I added a contact or created a group and I set custom rules such as tone, writing style, or signature
 - **When** I generate an email draft addressed to that contact or group
@@ -59,7 +59,7 @@ As a **user starting a new email**, I want the AI to generate multiple reply opt
 
 **User Acceptance Criteria #2**
 
-**Scenario: When replying to a client inquiry, the system presents three reply variations—positive, neutral, and corrective—to choose from **
+**Scenario: When replying to a client inquiry, the system presents three reply variations—positive, neutral, and corrective—to choose from**
 
 - **Given** that I received an email,
 - **When** I click “Reply”,
@@ -71,7 +71,7 @@ As a **user managing recipient groups**, I want the AI to provide next-phrase su
 
 **User Acceptance Criteria #3**
 
-**Scenario: While typing a progress report, the system suggests the next sentence based on the drafting context and tone. **
+**Scenario: While typing a progress report, the system suggests the next sentence based on the drafting context and tone**
 
 - **Given** that I am typing in the email editor
 - **When** the AI predicts a relevant next phrase
@@ -85,7 +85,7 @@ so that my email becomes clearer, more professional, and appropriately structure
 
 **User Acceptance Criteria #4**
 
-**Scenario: After pasting a raw list of ideas, the system refines it into a polished and coherent email draft **
+**Scenario: After pasting a raw list of ideas, the system refines it into a polished and coherent email draft**
 
 - **Given** that I have written a rough draft
 - **When**  I request AI refinement
@@ -100,7 +100,7 @@ so that I can understand and respond to key points without manually reviewing th
 
 **User Acceptance Criteria #5**
 
-**Scenario: When receiving a PDF contract from a partner, the system extracts key terms and includes them in the reply suggestion **
+**Scenario: When receiving a PDF contract from a partner, the system extracts key terms and includes them in the reply suggestion**
 
 - **Given** that I received an email with an attachment (e.g., PDF contract)
 - **When** I ask the AI to analyze the attachment
