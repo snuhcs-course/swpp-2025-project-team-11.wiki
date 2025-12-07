@@ -40,7 +40,6 @@
 - **AI Layer**
     - **LangChain Application**: Orchestrates different chains depending on request type: draft generation, real-time suggestion, or retrieval.
     - **OpenAI GPT API**: Used for generating full-length draft emails with high quality and tone adaptation.
-    - **Local GPU Server (vLLM)**: Deployed on an NVIDIA GPU (L40S) to provide low-latency, token-by-token real-time writing suggestions.
     - **VectorDB** : Stores summarized attachment contents and previously accepted drafts for retrieval-augmented generation.
 - **Background**
     - **Celery Worker**: Handles asynchronous tasks such as attachment parsing, PII masking, summarization, and indexing results into the vector database.
