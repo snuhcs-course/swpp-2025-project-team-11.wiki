@@ -11,7 +11,7 @@
 | 4.0 | 2025-11-16 | Android class diagram, Backend API and Testing updated |
 | 5.0 | 2025-11-29 | Backend ER diagram, High-Level Architecture Diagram updated |
 | 6.0 | 2025-11-30 | Backend API docs link, Test Coverage after Iteration 5, User stories for UAT updated |
-
+| 7.0 | 2025-12-7 | System Architecture updated |
 
 # 2. System Design
 
