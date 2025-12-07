@@ -181,35 +181,40 @@ so that I can understand and respond to key points without manually reviewing th
 
 ## 7.2 Views
 ### 7.2.1 Login
-
-<img width="360" height="800" alt="Xend Login Screen" src="https://github.com/user-attachments/assets/b9eaa539-f718-420b-b322-ae0fee14b365" />
+<img width="360" height="800" alt="Xend Login Screen" src="https://github.com/user-attachments/assets/1765289a-3a16-43c6-a5f0-28aca4cfc4b8" />
 
 ### 7.2.2 Mail List
-<img width="360" height="800" alt="Xend Mail List Screen" src="https://github.com/user-attachments/assets/c8f7edfa-6514-4510-88a3-09994d276398" />
+<img width="360" height="800" alt="Xend Mail List Screen" src="https://github.com/user-attachments/assets/021052e4-34ec-4bae-ae33-26a6330a437c" />
 
-### 7.2.3 Mail Compose
-<img width="360" height="800" alt="Xend Compose with Keyboard" src="https://github.com/user-attachments/assets/1f169267-1f21-4024-a533-eaf569f4d258" />
-
-### 7.2.4 AI-generated Reply Options
-<img width="360" height="800" alt="Xend Improved Reply Options" src="https://github.com/user-attachments/assets/ed902b8f-ee82-4497-a4a2-0588cd898c21" />
-
-### 7.2.5 Custom Template Library
-<img width="360" height="800" alt="Xend Template Library" src="https://github.com/user-attachments/assets/aecfea72-0892-4183-b943-9ad44c8de14c" />
-
-### 7.2.6 Mail Reply
-<img width="360" height="800" alt="Xend Direct Compose with Context" src="https://github.com/user-attachments/assets/e29c187e-516f-4be2-ae77-f2ff5b466531" />
-
-### 7.2.7 Contact List
+### 7.2.3 Mail Compose(Draft Generation, Live Recommendation)
 <p>
-  <img width="360" height="800" alt="Xend Contacts Screen" src="https://github.com/user-attachments/assets/ea1a3010-85fd-4149-b5be-22c8ca1a0593" />
-  <img width="360" height="800" alt="Xend Contacts Screen2" src="https://github.com/user-attachments/assets/27251716-a618-4e17-ab80-a8e86334cd9f" />
+  <img width="360" height="800" alt="Xend Mail Compose(Draft Generation)" src="https://github.com/user-attachments/assets/c88577e0-5969-4713-b98e-aab34c8be533" />
+  <img width="360" height="800" alt="Xend Mail Compose(Live Recommendation)" src="https://github.com/user-attachments/assets/c883590f-102b-492d-b127-9a51848f6828" />
 </p>
 
-### 7.2.8 AI Attachment Analysis
-<img width="360" height="800" alt="Xend AI Analysis Popup" src="https://github.com/user-attachments/assets/d60be45c-d7f7-415c-9d88-e727bd44d5be" />
+### 7.2.4 Custom Template Library
+<img width="360" height="800" alt="Xend Template Library" src="https://github.com/user-attachments/assets/532af78e-dd98-462f-9e72-c34e4a483f0a" />
+
+### 7.2.5 AI-generated Reply Options
+<img width="360" height="800" alt="Xend Improved Reply Options" src="https://github.com/user-attachments/assets/6cff6184-415f-4d1b-824d-e41d7fe66538" />
+
+### 7.2.6 Mail Reply
+<img width="360" height="800" alt="Xend Direct Compose with Context" src="https://github.com/user-attachments/assets/0839fa55-6e71-4cbd-893a-66c1975a02c2" />
+
+### 7.2.7 AI Attachment Analysis
+<img width="360" height="800" alt="Xend AI Analysis Popup" src="https://github.com/user-attachments/assets/d5fbdf2b-97cc-4112-919e-8f48dc9612e1" />
+
+### 7.2.8 Contact List
+<p>
+  <img width="360" height="800" alt="Xend Contacts Screen" src="https://github.com/user-attachments/assets/5ecea091-bc47-451a-8aa9-2133d8cb6549" />
+  <img width="360" height="800" alt="Xend Contacts Screen2" src="https://github.com/user-attachments/assets/692df1bb-2470-4e32-a142-f460f82162dd" />
+</p>
 
 ### 7.2.9 Group Management
-<img width="360" height="800" alt="Xend Group Detail Screen" src="https://github.com/user-attachments/assets/047afc69-1db5-48e4-ad2e-63df6e6e81f5" />
+<img width="360" height="800" alt="Xend Group Detail Screen" src="https://github.com/user-attachments/assets/68e9f096-82ae-4792-8613-114183417018" />
 
+### 7.2.10 Contact Management
+<img width="360" height="800" alt="Xend Contact Detail Screen" src="https://github.com/user-attachments/assets/65e60d05-17d5-4fe5-b7fd-2ffe9dd2542b" />
 
-
+### 7.2.11 Profile Info Management
+<img width="360" height="800" alt="Xend User Profile Screen" src="https://github.com/user-attachments/assets/ef04dcc0-53fb-45c2-b09e-165e8f0f7c28" />
