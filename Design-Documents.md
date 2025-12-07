@@ -19,7 +19,7 @@
 
 ### 2.1.1 High-Level Architecture
 
-<img width="2118" alt="xend_architecture" src="[702896396](https://github.com/user-attachments/assets/c38555bc-8c43-461c-a3ab-e9fdc692baa2)" />
+<img width="2118" alt="xend_architecture" src="https://github.com/user-attachments/assets/c38555bc-8c43-461c-a3ab-e9fdc692baa2" />
 
 
 - **Client (Android App)**
